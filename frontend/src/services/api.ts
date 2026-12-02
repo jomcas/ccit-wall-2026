@@ -65,9 +65,15 @@ api.interceptors.response.use(
 
 const apiService = {
   // Sync Firebase user with backend (creates or updates Mongo user)
-  syncProfile: (data?: { role?: string; name?: string }) => api.post('/auth/sync', data || {}),
+  syncProfile: (data?: {
+    role?: string;
+    name?: string;
+    course?: string;
+    facultyDepartment?: string;
+  }) => api.post('/auth/sync', data || {}),
   getProfile: () => api.get('/auth/profile'),
   updateProfile: (data: any) => api.put('/auth/profile', data),
+  completeOnboarding: () => api.patch('/auth/onboarding'),
   getAllUsers: () => api.get('/auth/users'),
   getUserById: (id: string) => api.get(`/auth/users/${id}`),
   searchUsers: (query: string) => api.get('/auth/users/search', { params: { query } }),
@@ -102,12 +108,18 @@ const apiService = {
 
 // Auth Services (Firebase handles sign-in/sign-up; backend only does sync & profile)
 export const authService = {
-  syncProfile: (data?: { role?: string; name?: string }) =>
-    IS_MOCK_MODE ? mockApiService.syncProfile(data) : apiService.syncProfile(data),
+  syncProfile: (data?: {
+    role?: string;
+    name?: string;
+    course?: string;
+    facultyDepartment?: string;
+  }) => (IS_MOCK_MODE ? mockApiService.syncProfile(data) : apiService.syncProfile(data)),
   getProfile: () =>
     IS_MOCK_MODE ? mockApiService.getProfile() : apiService.getProfile(),
   updateProfile: (data: any) =>
     IS_MOCK_MODE ? mockApiService.updateProfile(data) : apiService.updateProfile(data),
+  completeOnboarding: () =>
+    IS_MOCK_MODE ? mockApiService.completeOnboarding() : apiService.completeOnboarding(),
   uploadProfilePicture: (file: File) => {
     if (IS_MOCK_MODE) {
       return mockApiService.uploadProfilePicture(file);

@@ -26,6 +26,7 @@ import {
   POSTER_MODE_MAX_LENGTH,
 } from '../config/themes';
 import { useSession } from '../contexts/SessionContext';
+import { getUserAcademicBadge, getUserAcademicFullLabel } from '../config/academic';
 
 interface PostProps {
   post: PostType;
@@ -919,6 +920,18 @@ const PostComponent: React.FC<PostProps> = ({
                       {post.author?.name || 'Campus Member'}
                     </Link>
                     <span className={`role-pill ${rolePillClass}`}>{authorRole}</span>
+                    {getUserAcademicBadge(post.author) && (
+                      <span
+                        className={`academic-pill ${
+                          authorRole === 'teacher'
+                            ? 'academic-pill--dept'
+                            : 'academic-pill--course'
+                        }`}
+                        title={getUserAcademicFullLabel(post.author) || undefined}
+                      >
+                        {getUserAcademicBadge(post.author)}
+                      </span>
+                    )}
                   </>
                 )}
               </div>

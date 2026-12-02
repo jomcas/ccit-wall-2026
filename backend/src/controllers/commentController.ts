@@ -5,7 +5,7 @@ import mongoose from 'mongoose';
 import { createNotification, deleteNotification } from '../utils/notificationHelper';
 import { logger } from '../utils/logger';
 
-const AUTHOR_FIELDS = 'name email role profilePicture';
+const AUTHOR_FIELDS = 'name email role course facultyDepartment profilePicture';
 
 const handleControllerError = (res: Response, error: unknown, context: string) => {
   logger.error(context, error instanceof Error ? error : new Error(String(error)));

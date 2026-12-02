@@ -4,6 +4,7 @@ import {
   syncProfile,
   getProfile,
   updateProfile,
+  completeOnboarding,
   updateProfilePicture,
   getAllUsers,
   getUserById,
@@ -41,6 +42,7 @@ router.post('/sync', authSyncLimiter, validateSyncProfile, syncProfile);
 // Protected routes with input validation
 router.get('/profile', authMiddleware, getProfile);
 router.put('/profile', authMiddleware, validateProfileUpdate, updateProfile);
+router.patch('/onboarding', authMiddleware, completeOnboarding);
 router.patch(
   '/profile/picture',
   authMiddleware,

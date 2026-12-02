@@ -16,6 +16,7 @@ import PostComponent from '../components/Post';
 import { ProfileCardSkeleton, PostSkeleton } from '../components/SkeletonLoader';
 import { useSession } from '../contexts/SessionContext';
 import { cache, CACHE_TTL } from '../utils/cache';
+import { getUserAcademicBadge, getUserAcademicFullLabel } from '../config/academic';
 import type { User, Post as PostType } from '../types';
 
 type ProfileTab = 'posts' | 'about';
@@ -261,6 +262,16 @@ const UserProfile: React.FC = () => {
           <div className="profile-identity">
             <h1 className="profile-name">{user.name}</h1>
             <span className={getRolePillClass(user.role)}>{user.role}</span>
+            {getUserAcademicBadge(user) && (
+              <span
+                className={`academic-pill ${
+                  user.role === 'teacher' ? 'academic-pill--dept' : 'academic-pill--course'
+                }`}
+                title={getUserAcademicFullLabel(user) || undefined}
+              >
+                {getUserAcademicBadge(user)}
+              </span>
+            )}
           </div>
 
           {user.bio && <p className="profile-bio">{user.bio}</p>}
@@ -391,10 +402,20 @@ const UserProfile: React.FC = () => {
               </div>
             )}
 
+            {getUserAcademicFullLabel(user) && (
+              <div className="profile-about-row">
+                <dt className="profile-about-label">
+                  <FiBookOpen size={15} aria-hidden="true" />
+                  {user.role === 'teacher' ? 'Faculty Dept.' : 'Course'}
+                </dt>
+                <dd className="profile-about-value">{getUserAcademicFullLabel(user)}</dd>
+              </div>
+            )}
+
             <div className="profile-about-row">
               <dt className="profile-about-label">
                 <FiBookOpen size={15} aria-hidden="true" />
-                Department
+                College
               </dt>
               <dd className="profile-about-value">
                 College of Computing and Information Technologies, National University Manila

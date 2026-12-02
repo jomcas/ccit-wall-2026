@@ -24,7 +24,8 @@ interface SessionContextType {
   loginMockUser: (
     email?: string,
     role?: 'student' | 'teacher' | 'admin',
-    name?: string
+    name?: string,
+    academic?: { course?: User['course']; facultyDepartment?: User['facultyDepartment'] }
   ) => User;
   logoutMockUser: () => void;
   switchMockRole: (role: 'student' | 'teacher' | 'admin') => void;
@@ -90,8 +91,13 @@ export const SessionProvider: React.FC<SessionProviderProps> = ({ children }) =>
 
   // Mock auth actions
   const loginMockUser = useCallback(
-    (email?: string, role?: 'student' | 'teacher' | 'admin', name?: string): User => {
-      const nextUser = loginOrCreateMockUser(email, role, name);
+    (
+      email?: string,
+      role?: 'student' | 'teacher' | 'admin',
+      name?: string,
+      academic?: { course?: User['course']; facultyDepartment?: User['facultyDepartment'] }
+    ): User => {
+      const nextUser = loginOrCreateMockUser(email, role, name, academic);
       try {
         localStorage.removeItem(MOCK_SIGNED_OUT_KEY);
         localStorage.setItem('user', JSON.stringify(nextUser));
@@ -141,12 +147,27 @@ export const SessionProvider: React.FC<SessionProviderProps> = ({ children }) =>
       if (firebaseUser) {
         // User is signed in — sync with backend to get Mongo user data
         try {
-          // Retrieve pending role (set during registration)
+          // Retrieve pending role & academic designation (set during registration)
           const pendingRole = localStorage.getItem('pendingRole');
-          const syncData: { role?: string; name?: string } = {};
+          const pendingCourse = localStorage.getItem('pendingCourse');
+          const pendingFacultyDepartment = localStorage.getItem('pendingFacultyDepartment');
+          const syncData: {
+            role?: string;
+            name?: string;
+            course?: string;
+            facultyDepartment?: string;
+          } = {};
           if (pendingRole) {
             syncData.role = pendingRole;
             localStorage.removeItem('pendingRole');
+          }
+          if (pendingCourse) {
+            syncData.course = pendingCourse;
+            localStorage.removeItem('pendingCourse');
+          }
+          if (pendingFacultyDepartment) {
+            syncData.facultyDepartment = pendingFacultyDepartment;
+            localStorage.removeItem('pendingFacultyDepartment');
           }
           if (firebaseUser.displayName) {
             syncData.name = firebaseUser.displayName;

@@ -50,7 +50,10 @@ import LandingPage from '../pages/LandingPage';
 import Register from '../pages/Register';
 import AdminDashboard from '../pages/AdminDashboard';
 import Notifications from '../pages/Notifications';
+import Guide from '../pages/Guide';
 import About from '../pages/About';
+import UserRow from '../components/UserRow';
+import OnboardingModal, { OPEN_ONBOARDING_EVENT } from '../components/OnboardingModal';
 
 // Enable React 18 act() environment flag
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -90,17 +93,17 @@ const installMatchMediaMock = () => {
   });
 };
 
-// Mock HTMLDialogElement.prototype.showModal / close in jsdom if available
+// Mock HTMLDialogElement.prototype.showModal / close in jsdom (plain functions so CRA resetMocks won't strip them)
 if (typeof HTMLDialogElement !== 'undefined') {
   if (!HTMLDialogElement.prototype.showModal) {
-    HTMLDialogElement.prototype.showModal = jest.fn(function showModal(this: HTMLDialogElement) {
+    HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
       this.setAttribute('open', '');
-    });
+    };
   }
   if (!HTMLDialogElement.prototype.close) {
-    HTMLDialogElement.prototype.close = jest.fn(function close(this: HTMLDialogElement) {
+    HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
       this.removeAttribute('open');
-    });
+    };
   }
 }
 
@@ -420,6 +423,35 @@ describe('CCIT Wall Redesign Automated Tests', () => {
       expect(heroPreview?.textContent).toContain('Dr. Maria Santos');
       expect(heroPreview?.textContent).toContain('Active Members');
 
+      // Four decorative hero avatars (2 students left, 2 teachers right)
+      const heroAvatars = Array.from(
+        container?.querySelectorAll<HTMLImageElement>('.landing-hero__stage .landing-hero__avatar') || []
+      );
+      expect(heroAvatars).toHaveLength(4);
+      heroAvatars.forEach((img) => {
+        expect(img.getAttribute('alt')).toBe('');
+        expect(img.getAttribute('aria-hidden')).toBe('true');
+      });
+      expect(
+        container?.querySelectorAll('.landing-hero__avatars--students .landing-hero__avatar')
+      ).toHaveLength(2);
+      expect(
+        container?.querySelectorAll('.landing-hero__avatars--teachers .landing-hero__avatar')
+      ).toHaveLength(2);
+
+      // Launch video showcase section with explicit 16:9 dimensions and MP4 source
+      const launchVideoSection = container?.querySelector('#launch-video');
+      expect(launchVideoSection).not.toBeNull();
+      const videoEl = launchVideoSection?.querySelector('video') as HTMLVideoElement | null;
+      expect(videoEl).not.toBeNull();
+      expect(videoEl?.getAttribute('width')).toBe('1920');
+      expect(videoEl?.getAttribute('height')).toBe('1080');
+      expect(videoEl?.getAttribute('preload')).toBe('none');
+      expect(videoEl?.hasAttribute('controls')).toBe(true);
+      const sourceEl = videoEl?.querySelector('source');
+      expect(sourceEl?.getAttribute('src')).toContain('ccit-wall-launch-16x9.mp4');
+      expect(container?.querySelector('a[href="#launch-video"]')).not.toBeNull();
+
       // #features section with 6 cards
       const featureCards = container?.querySelectorAll('#features .landing-features__card');
       expect(featureCards).toHaveLength(6);
@@ -606,7 +638,7 @@ describe('CCIT Wall Redesign Automated Tests', () => {
       });
     });
 
-    it('About renders NU Manila CCIT program stamps and contains zero picsum.photos image URLs', () => {
+    it('About renders official NU Manila CCIT program stamps without BSEMC and contains zero picsum.photos image URLs', () => {
       renderWithProviders(<About />, '/about');
 
       const stamps = Array.from(
@@ -616,16 +648,217 @@ describe('CCIT Wall Redesign Automated Tests', () => {
       expect(stamps).toEqual([
         'BS Computer Science',
         'BS Information Technology',
-        'BS Entertainment & Multimedia Computing',
+        'Associate in Computer Technology',
       ]);
 
       expect(container?.textContent).toContain('National University Manila');
+      expect(container?.textContent).not.toMatch(/Entertainment\s*&\s*Multimedia Computing/i);
+      expect(container?.textContent).not.toContain('BSEMC');
 
       const images = Array.from(container?.querySelectorAll('img') || []);
       images.forEach((img) => {
         expect(img.getAttribute('src') || '').not.toContain('picsum.photos');
       });
       expect(container?.innerHTML).not.toContain('picsum.photos');
+    });
+
+    it('Register toggles NU Manila CCIT course selector for Students and IT/CS faculty department for Teachers, and UserRow renders designations', () => {
+      renderWithProviders(<Register />, '/register');
+
+      // Student role selected by default -> shows NU Manila CCIT course selector
+      const courseSelect = container?.querySelector('#register-course') as HTMLSelectElement | null;
+      expect(courseSelect).not.toBeNull();
+      const courseOptions = Array.from(courseSelect?.options || []).map((o) => o.value);
+      expect(courseOptions).toEqual(['BSCS-ML', 'BSCS-DF', 'BSIT-MWA', 'BSIT-MAA', 'ACT', 'MSCS', 'MIT']);
+
+      // Switch to Teacher role -> shows IT / CS Faculty Department selector instead of course
+      const teacherRoleBtn = Array.from(
+        container?.querySelectorAll('.auth-form__role-option') || []
+      ).find((b) => b.textContent?.includes('Teacher')) as HTMLButtonElement | undefined;
+      act(() => {
+        teacherRoleBtn?.click();
+      });
+      expect(container?.querySelector('#register-course')).toBeNull();
+      expect(container?.textContent).toContain('IT Faculty Department');
+      expect(container?.textContent).toContain('CS Faculty Department');
+
+      // UserRow displays designated course for student and faculty dept for teacher
+      renderWithProviders(
+        <div>
+          <UserRow
+            user={{
+              _id: 's1',
+              name: 'Juan Dela Cruz',
+              email: 'juan@nu.edu.ph',
+              role: 'student',
+              course: 'BSCS-ML',
+            }}
+          />
+          <UserRow
+            user={{
+              _id: 't1',
+              name: 'Dr. Maria Santos',
+              email: 'maria@nu.edu.ph',
+              role: 'teacher',
+              facultyDepartment: 'CS',
+            }}
+          />
+        </div>,
+        '/feed'
+      );
+
+      const roleLines = Array.from(container?.querySelectorAll('.user-row-role') || []).map((el) =>
+        el.textContent?.trim()
+      );
+      expect(roleLines).toEqual(['student · BSCS-ML', 'teacher · CS Faculty']);
+    });
+
+    it('OnboardingModal auto-opens on first sign-in, steps through 4 teacher/student guides, and persists completion on close', () => {
+      renderWithProviders(<OnboardingModal />, '/feed');
+
+      const dialog = container?.querySelector('dialog.onboarding-dialog') as HTMLDialogElement | null;
+      expect(dialog).not.toBeNull();
+      expect(dialog?.hasAttribute('open')).toBe(true);
+      expect(dialog?.textContent).toContain('Step 1 of 4');
+      expect(dialog?.textContent).toContain('Teacher Guide');
+      expect(dialog?.textContent).toContain('Your Faculty Bulletin Board and Feed Tabs');
+
+      // Only the current step's decorative emote renders in the modal
+      const getRenderedEmotes = () =>
+        Array.from(
+          dialog?.querySelectorAll<HTMLImageElement>('.ob-stage__emote, .ob-copy__emote') || []
+        );
+      let emotes = getRenderedEmotes();
+      expect(emotes).toHaveLength(1);
+      expect(emotes[0].getAttribute('alt')).toBe('');
+      expect(emotes[0].getAttribute('src')).toContain('guide-teacher-bulletin.webp');
+
+      // Advance through Steps 2, 3, and 4
+      const clickNext = () => {
+        const btn = Array.from(dialog?.querySelectorAll('button') || []).find((b) =>
+          b.textContent?.includes('Next')
+        ) as HTMLButtonElement | undefined;
+        expect(btn).toBeDefined();
+        act(() => {
+          btn?.click();
+        });
+      };
+
+      clickNext();
+      expect(dialog?.textContent).toContain('Step 2 of 4');
+      emotes = getRenderedEmotes();
+      expect(emotes).toHaveLength(1);
+      expect(emotes[0].getAttribute('src')).toContain('guide-teacher-publish.webp');
+      clickNext();
+      expect(dialog?.textContent).toContain('Step 3 of 4');
+      emotes = getRenderedEmotes();
+      expect(emotes).toHaveLength(1);
+      expect(emotes[0].getAttribute('src')).toContain('guide-teacher-reply.webp');
+      clickNext();
+      expect(dialog?.textContent).toContain('Step 4 of 4');
+      expect(dialog?.textContent).toContain('Enter CCIT Wall');
+      emotes = getRenderedEmotes();
+      expect(emotes).toHaveLength(1);
+      expect(emotes[0].getAttribute('src')).toContain('guide-teacher-office-hours.webp');
+
+      // Switch to Student track inside the modal
+      const studentBtn = Array.from(dialog?.querySelectorAll('.ob-role-switch button') || []).find(
+        (b) => b.textContent?.trim() === 'Student'
+      ) as HTMLButtonElement | undefined;
+      expect(studentBtn).toBeDefined();
+      act(() => {
+        studentBtn?.click();
+      });
+      expect(dialog?.textContent).toContain('Step 1 of 4');
+      expect(dialog?.textContent).toContain('Student Guide');
+      expect(dialog?.textContent).toContain('Browse the Campus Wall and Filter Topics');
+      emotes = getRenderedEmotes();
+      expect(emotes).toHaveLength(1);
+      expect(emotes[0].getAttribute('src')).toContain('guide-student-browse.webp');
+
+      // Close via Skip and dispatch native close event (jsdom mock removes open attribute)
+      const skipBtn = Array.from(dialog?.querySelectorAll('button') || []).find(
+        (b) => b.textContent?.trim() === 'Skip'
+      ) as HTMLButtonElement | undefined;
+      act(() => {
+        skipBtn?.click();
+        dialog?.dispatchEvent(new Event('close'));
+      });
+      expect(dialog?.hasAttribute('open')).toBe(false);
+      expect(localStorage.getItem('ccit_onboarding_completed_2')).toBe('true');
+    });
+
+    it('Guide page filters by Student/Teacher role, searches topics, toggles FAQ accordions, and dispatches replay tour event', () => {
+      const replaySpy = jest.fn();
+      window.addEventListener(OPEN_ONBOARDING_EVENT, replaySpy);
+
+      renderWithProviders(<Guide />, '/guide');
+
+      // Default "All" shows all 4 walkthrough sections and 4 FAQs
+      expect(container?.querySelectorAll('.guide-section')).toHaveLength(4);
+      expect(container?.querySelectorAll('.guide-faq-list details')).toHaveLength(4);
+
+      // Filter by Student role -> hides Teacher-only Step 03 and teacher-only FAQ
+      const roleTabs = Array.from(
+        container?.querySelectorAll('[role="tab"]') || []
+      ) as HTMLButtonElement[];
+      const studentTab = roleTabs.find((t) => t.textContent?.trim() === 'Student');
+      const allTab = roleTabs.find((t) => t.textContent?.trim() === 'All');
+      act(() => {
+        studentTab?.click();
+      });
+      expect(container?.querySelectorAll('.guide-section')).toHaveLength(3);
+      expect(container?.querySelectorAll('.guide-faq-list details')).toHaveLength(3);
+
+      // Reset to All and search "anonymous"
+      act(() => {
+        allTab?.click();
+      });
+      const searchInput = container?.querySelector('.guide-search-input') as HTMLInputElement | null;
+      expect(searchInput).not.toBeNull();
+      act(() => {
+        if (searchInput) {
+          setInputValue(searchInput, 'anonymous');
+        }
+      });
+      expect(container?.querySelectorAll('.guide-section')).toHaveLength(2);
+      expect(container?.querySelectorAll('.guide-faq-list details')).toHaveLength(2);
+
+      // Clear search and test Expand all / Collapse all FAQ button
+      act(() => {
+        if (searchInput) {
+          setInputValue(searchInput, '');
+        }
+      });
+      const toggleAllBtn = container?.querySelector(
+        '.guide-faq__head button'
+      ) as HTMLButtonElement | null;
+      expect(toggleAllBtn).not.toBeNull();
+      act(() => {
+        toggleAllBtn?.click();
+      });
+      const detailsItems = Array.from(
+        container?.querySelectorAll<HTMLDetailsElement>('.guide-faq-list details') || []
+      );
+      expect(detailsItems.every((d) => d.open)).toBe(true);
+      expect(toggleAllBtn?.getAttribute('aria-expanded')).toBe('true');
+
+      act(() => {
+        toggleAllBtn?.click();
+      });
+      expect(detailsItems.every((d) => !d.open)).toBe(true);
+      expect(toggleAllBtn?.getAttribute('aria-expanded')).toBe('false');
+
+      // Replay 4-step tour button dispatches the onboarding event
+      const replayBtn = Array.from(container?.querySelectorAll('button') || []).find((b) =>
+        b.textContent?.includes('Replay 4-step tour')
+      ) as HTMLButtonElement | undefined;
+      act(() => {
+        replayBtn?.click();
+      });
+      expect(replaySpy).toHaveBeenCalledTimes(1);
+
+      window.removeEventListener(OPEN_ONBOARDING_EVENT, replaySpy);
     });
   });
 });

@@ -63,19 +63,22 @@
   max-width: 1160px;
   margin: 0 auto;
   min-height: 64px;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   padding: var(--space-2) var(--space-6);
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .landing-nav__brand {
+  grid-column: 1;
+  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .landing-nav__logo {
@@ -93,9 +96,12 @@
 }
 
 .landing-nav__links {
+  grid-column: 2;
+  justify-self: center;
   display: flex;
   align-items: center;
-  gap: var(--space-6);
+  justify-content: center;
+  gap: clamp(var(--space-4), 2.5vw, var(--space-6));
 }
 
 .landing-nav__link {
@@ -105,6 +111,7 @@
   color: var(--ink-secondary);
   text-decoration: none;
   padding: var(--space-2) var(--space-1);
+  white-space: nowrap;
   transition: color var(--transition-fast);
 }
 
@@ -113,10 +120,13 @@
 }
 
 .landing-nav__actions {
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: var(--space-3);
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .landing-nav__signin {
@@ -191,6 +201,7 @@
 /* ============================================
    SCROLL ANCHOR MARGINS (Sticky Navbar Safe)
    ============================================ */
+#launch-video,
 #features,
 #about,
 #contact {
@@ -204,6 +215,7 @@
   position: relative;
   padding: var(--space-9) var(--space-6) var(--space-10);
   background: var(--surface-1);
+  overflow-x: clip;
 }
 
 .landing-hero__bg {
@@ -219,14 +231,64 @@
 .landing-hero__container {
   position: relative;
   z-index: 1;
-  max-width: 1120px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
+.landing-hero__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px) minmax(0, 1fr);
+  grid-template-areas: "students center teachers";
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
 .landing-hero__center {
+  grid-area: center;
   text-align: center;
-  max-width: 720px;
+  min-width: 0;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
   margin: 0 auto;
+}
+
+.landing-hero__avatars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.landing-hero__avatars--students {
+  grid-area: students;
+  justify-self: end;
+  justify-content: flex-end;
+}
+
+.landing-hero__avatars--teachers {
+  grid-area: teachers;
+  justify-self: start;
+  justify-content: flex-start;
+}
+
+.landing-hero__avatar {
+  display: block;
+  height: clamp(164px, 16vw, 224px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 8px 14px rgba(26, 22, 18, 0.14));
+}
+
+[data-theme="dark"] .landing-hero__avatar {
+  filter:
+    drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42))
+    drop-shadow(0 0 1px rgba(255, 255, 255, 0.16));
 }
 
 .landing-hero__crest {
@@ -276,7 +338,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-8);
+  margin-bottom: 0;
   flex-wrap: wrap;
 }
 
@@ -332,6 +394,43 @@
   background: var(--surface-2);
   border-color: var(--border-strong);
   transform: translateY(-1px);
+}
+
+.landing-hero__video-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: var(--space-4);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  background: var(--surface-raised);
+  color: var(--accent-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform 80ms ease;
+}
+
+.landing-hero__video-link:hover {
+  background: var(--accent-ink-muted);
+  border-color: var(--accent-ink);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .landing-hero__video-link {
+  color: var(--accent-gold);
+}
+
+[data-theme="dark"] .landing-hero__video-link:hover {
+  background: var(--accent-gold-muted);
+  border-color: var(--accent-gold);
 }
 
 /* ── Framed Live-Style Bulletin Feed Preview ─ */
@@ -590,6 +689,155 @@
   color: var(--ink-secondary);
   line-height: var(--leading-relaxed);
   margin: 0;
+}
+
+/* ============================================
+   LAUNCH VIDEO SECTION (#launch-video)
+   ============================================ */
+.landing-video {
+  padding: var(--space-9) var(--space-6);
+  background: var(--bg);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.landing-video__header {
+  max-width: 680px;
+  margin-bottom: var(--space-6);
+}
+
+.landing-video__eyebrow {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  color: var(--accent-gold-text);
+  background: var(--accent-gold-muted);
+  border-width: 1.5px;
+  font-size: 11px;
+  padding: 3px 10px;
+  opacity: 1;
+}
+
+.landing-video__frame {
+  max-width: 960px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: #101f36;
+  box-shadow: var(--shadow-xl);
+}
+
+.landing-video__player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #101f36;
+}
+
+.landing-video__player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #101f36;
+}
+
+.landing-video__play-overlay {
+  position: absolute;
+  inset: 0 0 56px 0;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 20px;
+  border: none;
+  background: transparent;
+  color: #fffaf0;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.landing-video__play-overlay:hover {
+  background: rgba(16, 31, 54, 0.14);
+}
+
+.landing-video__play-overlay:focus-visible {
+  outline: 3px solid var(--accent-gold);
+  outline-offset: -3px;
+}
+
+.landing-video__play-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-full);
+  background: var(--accent-gold);
+  color: var(--ink-on-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.landing-video__play-overlay:hover .landing-video__play-btn {
+  background: var(--accent-gold-hover);
+  transform: scale(1.06);
+}
+
+.landing-video__play-label {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 31, 54, 0.88);
+  border: 1px solid rgba(255, 250, 240, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+}
+
+.landing-video__highlights {
+  max-width: 960px;
+  margin: var(--space-5) auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.landing-video__highlight {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.landing-video__highlight-title {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2px 0 0;
+}
+
+.landing-video__highlight-text {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.landing-video__credit {
+  max-width: 960px;
+  margin: var(--space-4) auto 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
 }
 
 /* ============================================
@@ -990,6 +1238,31 @@
 /* ============================================
    RESPONSIVE BREAKPOINTS
    ============================================ */
+@media (max-width: 1079px) {
+  .landing-hero__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "center center"
+      "students teachers";
+    align-items: end;
+    row-gap: var(--space-6);
+    column-gap: clamp(10px, 2.5vw, 20px);
+    margin-bottom: var(--space-7);
+  }
+
+  .landing-hero__center {
+    max-width: 640px;
+  }
+
+  .landing-hero__avatars {
+    gap: clamp(4px, 1.5vw, 10px);
+  }
+
+  .landing-hero__avatar {
+    height: clamp(112px, 24vw, 176px);
+  }
+}
+
 @media (max-width: 980px) {
   .hero-preview__grid {
     grid-template-columns: 1fr;
@@ -1015,23 +1288,62 @@
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
+  .landing-nav__inner {
+    padding: var(--space-2) var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .landing-nav__actions {
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 760px) {
+  .landing-nav__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
   .landing-nav__links {
     display: none;
   }
 
+  .landing-nav__actions {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 720px) {
   .landing-hero {
     padding: var(--space-7) var(--space-4) var(--space-8);
   }
 
+  .landing-video,
   .landing-features,
   .landing-about,
   .landing-cta {
     padding: var(--space-8) var(--space-4);
   }
 
+  .landing-video__highlights,
   .landing-features__grid {
     grid-template-columns: 1fr;
+  }
+
+  .landing-video__play-overlay {
+    inset: 0 0 46px 0;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .landing-video__play-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .landing-video__play-label {
+    font-size: var(--text-xs);
+    padding: 7px 12px;
   }
 
   .landing-footer__inner {
@@ -1071,6 +1383,8 @@
   .landing-nav__cta:hover,
   .landing-hero__btn-primary:hover,
   .landing-hero__btn-secondary:hover,
+  .landing-hero__video-link:hover,
+  .landing-video__play-overlay:hover .landing-video__play-btn,
   .landing-cta__btn:hover {
     transform: none;
   }

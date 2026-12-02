@@ -13,9 +13,11 @@ import {
 import SidebarLeft from './SidebarLeft';
 import SidebarRight from './SidebarRight';
 import MobileUserDrawer from './MobileUserDrawer';
+import OnboardingModal, { dispatchOpenOnboarding } from './OnboardingModal';
 import { notificationService } from '../services/api';
 import { useSession } from '../contexts/SessionContext';
 import { useTheme, ThemeMode } from '../contexts/ThemeContext';
+import { getUserAcademicBadge, getUserAcademicFullLabel } from '../config/academic';
 import type { Notification } from '../types';
 
 interface LayoutProps {
@@ -713,6 +715,16 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
                   {user?.role && (
                     <span className={`role-pill ${rolePillClass}`}>{user.role}</span>
                   )}
+                  {getUserAcademicBadge(user) && (
+                    <span
+                      className={`academic-pill ${
+                        user?.role === 'teacher' ? 'academic-pill--dept' : 'academic-pill--course'
+                      }`}
+                      title={getUserAcademicFullLabel(user) || undefined}
+                    >
+                      {getUserAcademicBadge(user)}
+                    </span>
+                  )}
                 </div>
                 <span className="account-menu__head-email">{user?.email || ''}</span>
               </div>
@@ -730,6 +742,18 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
                 </button>
                 <button type="button" onClick={() => handleAccountNav('/notifications')}>
                   Notifications
+                </button>
+                <button type="button" onClick={() => handleAccountNav('/guide')}>
+                  User guide
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    hidePopoverSafe(accountMenuRef.current);
+                    dispatchOpenOnboarding();
+                  }}
+                >
+                  Replay welcome tour
                 </button>
 
                 <hr />
@@ -978,6 +1002,9 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
           <span>Profile</span>
         </Link>
       </nav>
+
+      {/* First-sign-in & replayable 4-step Onboarding Modal */}
+      <OnboardingModal />
     </div>
   );
 };

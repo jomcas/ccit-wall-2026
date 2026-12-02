@@ -11,6 +11,7 @@ import CreatePost from './pages/CreatePost';
 import Profile from './pages/Profile';
 import UserProfile from './pages/UserProfile';
 import Notifications from './pages/Notifications';
+import Guide from './pages/Guide';
 import About from './pages/About';
 import AdminDashboard from './pages/AdminDashboard';
 import Layout from './components/Layout';
@@ -68,6 +69,7 @@ const AppRoutes: React.FC = () => {
           <Route path="/profile" element={<Profile />} />
           <Route path="/user/:userId" element={<UserProfile />} />
           <Route path="/notifications" element={<Notifications />} />
+          <Route path="/guide" element={<Guide />} />
           <Route path="/about" element={<About />} />
           <Route
             path="/admin"

@@ -1,12 +1,26 @@
+export type StudentCourse =
+  | 'BSCS-ML'
+  | 'BSCS-DF'
+  | 'BSIT-MWA'
+  | 'BSIT-MAA'
+  | 'ACT'
+  | 'MSCS'
+  | 'MIT';
+
+export type FacultyDepartment = 'IT' | 'CS';
+
 export interface User {
   _id?: string;
   id?: string;
   name: string;
   email: string;
   role: 'student' | 'teacher' | 'admin';
+  course?: StudentCourse;
+  facultyDepartment?: FacultyDepartment;
   bio?: string;
   profilePicture?: string;
   contactInformation?: string;
+  onboardingCompleted?: boolean;
   createdAt?: Date;
 }
 

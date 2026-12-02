@@ -1,8 +1,10 @@
 import React from 'react';
 import { Link, useLocation, useSearchParams, useNavigate } from 'react-router-dom';
-import { FiHome, FiUser, FiBell, FiInfo, FiShield, FiLogOut } from 'react-icons/fi';
+import { FiHome, FiUser, FiBell, FiBookOpen, FiInfo, FiShield, FiLogOut } from 'react-icons/fi';
+import { dispatchOpenOnboarding } from './OnboardingModal';
 import { useSession } from '../contexts/SessionContext';
 import { useTheme, ThemeMode } from '../contexts/ThemeContext';
+import { getUserAcademicBadge, getUserAcademicFullLabel } from '../config/academic';
 
 interface SidebarLeftProps {
   onLogout: () => void;
@@ -139,6 +141,16 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
         </Link>
 
         <Link
+          to="/guide"
+          onClick={handleNavClick}
+          className={`rail-nav__item ${isActive('/guide') ? 'active' : ''}`}
+          aria-current={isActive('/guide') ? 'page' : undefined}
+        >
+          <FiBookOpen size={16} aria-hidden="true" />
+          <span>User Guide</span>
+        </Link>
+
+        <Link
           to="/about"
           onClick={handleNavClick}
           className={`rail-nav__item ${isActive('/about') ? 'active' : ''}`}
@@ -200,6 +212,16 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
             <div className="sidebar-mobile-user__row">
               <strong>{user?.name || 'User'}</strong>
               {user?.role && <span className={`role-pill ${rolePillClass}`}>{user.role}</span>}
+              {getUserAcademicBadge(user) && (
+                <span
+                  className={`academic-pill ${
+                    user?.role === 'teacher' ? 'academic-pill--dept' : 'academic-pill--course'
+                  }`}
+                  title={getUserAcademicFullLabel(user) || undefined}
+                >
+                  {getUserAcademicBadge(user)}
+                </span>
+              )}
             </div>
             <span className="sidebar-mobile-user__email">{user?.email || ''}</span>
           </div>
@@ -240,6 +262,17 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
         )}
 
         <hr className="rail-divider" />
+        <button
+          type="button"
+          className="rail-nav__item"
+          onClick={() => {
+            handleNavClick();
+            dispatchOpenOnboarding();
+          }}
+        >
+          <FiBookOpen size={16} aria-hidden="true" />
+          <span>Replay welcome tour</span>
+        </button>
         <button
           type="button"
           className="rail-nav__item sidebar-mobile-signout"

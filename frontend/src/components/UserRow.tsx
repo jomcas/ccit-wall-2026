@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { getUserAcademicBadge, getUserAcademicFullLabel } from '../config/academic';
 import { User as UserType } from '../types';
 
 interface UserRowProps {
@@ -8,9 +9,11 @@ interface UserRowProps {
 
 const UserRow: React.FC<UserRowProps> = ({ user }) => {
   const userId = user._id || user.id;
+  const academicBadge = getUserAcademicBadge(user);
+  const roleSubtitle = academicBadge ? `${user.role} · ${academicBadge}` : user.role;
 
   return (
-    <Link to={`/user/${userId}`} className="user-row">
+    <Link to={`/user/${userId}`} className="user-row" title={getUserAcademicFullLabel(user) || undefined}>
       {user.profilePicture ? (
         <img 
           src={user.profilePicture} 
@@ -24,7 +27,7 @@ const UserRow: React.FC<UserRowProps> = ({ user }) => {
       )}
       <div className="user-row-info">
         <span className="user-row-name">{user.name}</span>
-        <span className="user-row-role">{user.role}</span>
+        <span className="user-row-role">{roleSubtitle}</span>
       </div>
     </Link>
   );

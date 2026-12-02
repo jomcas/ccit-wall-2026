@@ -5,6 +5,7 @@ import { useSession } from '../contexts/SessionContext';
 import UserRow from './UserRow';
 import { UserRowSkeleton } from './SkeletonLoader';
 import { cache, CACHE_TTL, postsCacheKey } from '../utils/cache';
+import { getUserAcademicBadge, getUserAcademicFullLabel } from '../config/academic';
 import type { Post as PostType, User as UserType } from '../types';
 
 const SidebarRight: React.FC = () => {
@@ -107,12 +108,17 @@ const SidebarRight: React.FC = () => {
   const filteredUsers = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return users;
-    return users.filter(
-      (member) =>
+    return users.filter((member) => {
+      const badge = (getUserAcademicBadge(member) || '').toLowerCase();
+      const fullLabel = (getUserAcademicFullLabel(member) || '').toLowerCase();
+      return (
         member.name.toLowerCase().includes(q) ||
         member.email.toLowerCase().includes(q) ||
-        member.role.toLowerCase().includes(q)
-    );
+        member.role.toLowerCase().includes(q) ||
+        badge.includes(q) ||
+        fullLabel.includes(q)
+      );
+    });
   }, [search, users]);
 
   return (

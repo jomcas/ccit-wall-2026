@@ -4,7 +4,8 @@ import Post from '../models/Post';
 import { logger } from '../utils/logger';
 
 /** Safe projection for user documents embedded in admin responses (no firebaseUid). */
-const PUBLIC_USER_SELECT = '_id name email role bio profilePicture contactInformation createdAt updatedAt';
+const PUBLIC_USER_SELECT =
+  '_id name email role course facultyDepartment bio profilePicture contactInformation createdAt updatedAt';
 
 /** Admin user-search projection: admins may see verification/provider, never firebaseUid. */
 const ADMIN_USER_SELECT = '-password -firebaseUid -__v';

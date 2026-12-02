@@ -21,6 +21,8 @@ import {
 } from 'react-icons/fi';
 import { auth } from '../config/firebase';
 import { useSession } from '../contexts/SessionContext';
+import { STUDENT_COURSES, FACULTY_DEPARTMENTS } from '../config/academic';
+import type { FacultyDepartment, StudentCourse } from '../types';
 import AuthLayout from '../components/AuthLayout';
 import AuthErrorAlert, { AuthError } from '../components/AuthErrorAlert';
 
@@ -125,6 +127,8 @@ const Register: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<'student' | 'teacher'>('student');
+  const [course, setCourse] = useState<StudentCourse>('BSCS-ML');
+  const [facultyDepartment, setFacultyDepartment] = useState<FacultyDepartment>('IT');
   const [error, setError] = useState<AuthError | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [loading, setLoading] = useState(false);
@@ -178,7 +182,10 @@ const Register: React.FC = () => {
     if (!validateForm()) return;
 
     if (isMockMode) {
-      loginMockUser(email.trim(), role, name.trim());
+      loginMockUser(email.trim(), role, name.trim(), {
+        course: role === 'student' ? course : undefined,
+        facultyDepartment: role === 'teacher' ? facultyDepartment : undefined,
+      });
       navigate('/feed');
       return;
     }
@@ -189,6 +196,13 @@ const Register: React.FC = () => {
       await updateProfile(credential.user, { displayName: name.trim() });
       await sendEmailVerification(credential.user);
       localStorage.setItem('pendingRole', role);
+      if (role === 'student') {
+        localStorage.setItem('pendingCourse', course);
+        localStorage.removeItem('pendingFacultyDepartment');
+      } else {
+        localStorage.setItem('pendingFacultyDepartment', facultyDepartment);
+        localStorage.removeItem('pendingCourse');
+      }
     } catch (err: unknown) {
       setError(firebaseErrorToAuthError(err));
     } finally {
@@ -199,7 +213,10 @@ const Register: React.FC = () => {
   const handleGoogleSignUp = async () => {
     setError(null);
     if (isMockMode) {
-      loginMockUser(email.trim() || undefined, role, name.trim() || undefined);
+      loginMockUser(email.trim() || undefined, role, name.trim() || undefined, {
+        course: role === 'student' ? course : undefined,
+        facultyDepartment: role === 'teacher' ? facultyDepartment : undefined,
+      });
       navigate('/feed');
       return;
     }
@@ -207,6 +224,13 @@ const Register: React.FC = () => {
     setLoading(true);
     try {
       localStorage.setItem('pendingRole', role);
+      if (role === 'student') {
+        localStorage.setItem('pendingCourse', course);
+        localStorage.removeItem('pendingFacultyDepartment');
+      } else {
+        localStorage.setItem('pendingFacultyDepartment', facultyDepartment);
+        localStorage.removeItem('pendingCourse');
+      }
       await signInWithPopup(auth, googleProvider);
     } catch (err: unknown) {
       setError(firebaseErrorToAuthError(err));
@@ -262,6 +286,45 @@ const Register: React.FC = () => {
         </div>
         <p className="auth-field__hint">Applies to both Google sign-up and email registration.</p>
       </fieldset>
+
+      {/* Course (Student) or Faculty Department (Teacher) selector */}
+      {role === 'student' ? (
+        <div className="form-group">
+          <label htmlFor="register-course">Course / Program (NU Manila CCIT)</label>
+          <select
+            id="register-course"
+            name="course"
+            value={course}
+            onChange={(e) => setCourse(e.target.value as StudentCourse)}
+            className="input"
+          >
+            {STUDENT_COURSES.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.shortLabel} — {opt.fullLabel}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : (
+        <fieldset className="auth-role-fieldset">
+          <legend className="auth-role-legend">Faculty department</legend>
+          <div className="auth-form__role-selector">
+            {FACULTY_DEPARTMENTS.map((dept) => (
+              <button
+                key={dept.value}
+                type="button"
+                className={`auth-form__role-option ${
+                  facultyDepartment === dept.value ? 'auth-form__role-option--active' : ''
+                }`}
+                onClick={() => setFacultyDepartment(dept.value)}
+                aria-pressed={facultyDepartment === dept.value}
+              >
+                {dept.fullLabel}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
 
       {/* Google SSO */}
       <button

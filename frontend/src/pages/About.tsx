@@ -33,10 +33,14 @@ const About: React.FC = () => {
         <div className="about-programs" aria-label="CCIT degree programs">
           <span className="stamp stamp--blue">BS Computer Science</span>
           <span className="stamp stamp--blue">BS Information Technology</span>
-          <span className="stamp stamp--gold">
-            BS Entertainment &amp; Multimedia Computing
-          </span>
+          <span className="stamp stamp--gold">Associate in Computer Technology</span>
         </div>
+
+        <p className="about-programs-note">
+          <strong>Specializations:</strong> BSCS in Machine Learning &amp; Digital Forensics · BSIT
+          in Mobile &amp; Web Applications and Multimedia Arts &amp; Animation · Graduate programs
+          in MSCS &amp; MIT.
+        </p>
       </article>
 
       {/* Card 2: Institutional Directory & Campus Posting Guidelines */}

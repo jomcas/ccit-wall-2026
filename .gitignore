@@ -10,3 +10,5 @@ yarn-error.log*.
 .github
 .opencode
 backend/uploads/
+launch-video/
+frontend/public/media/*.mp4

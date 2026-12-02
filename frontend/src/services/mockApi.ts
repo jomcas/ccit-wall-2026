@@ -296,7 +296,8 @@ export function setActiveMockUserByRole(role: 'student' | 'teacher' | 'admin'): 
 export function loginOrCreateMockUser(
   email?: string,
   role?: 'student' | 'teacher' | 'admin',
-  name?: string
+  name?: string,
+  academic?: { course?: User['course']; facultyDepartment?: User['facultyDepartment'] }
 ): User {
   if (email) {
     const normalizedEmail = email.trim().toLowerCase();
@@ -314,12 +315,16 @@ export function loginOrCreateMockUser(
         .replace(/[._-]+/g, ' ')
         .replace(/\b\w/g, (ch) => ch.toUpperCase());
 
+    const resolvedRole = role || 'student';
     const created: User = {
       _id: newId,
       id: newId,
       name: derivedName,
       email: normalizedEmail,
-      role: role || 'student',
+      role: resolvedRole,
+      course: resolvedRole === 'student' ? academic?.course || 'BSCS-ML' : undefined,
+      facultyDepartment:
+        resolvedRole === 'teacher' ? academic?.facultyDepartment || 'IT' : undefined,
       bio: 'NU Manila CCIT community member.',
       contactInformation: normalizedEmail,
       profilePicture: '',
@@ -340,7 +345,12 @@ export function loginOrCreateMockUser(
 // Mock API Service
 export const mockApiService = {
   // Auth & Profile
-  syncProfile: async (data?: { role?: string; name?: string }) => {
+  syncProfile: async (data?: {
+    role?: string;
+    name?: string;
+    course?: string;
+    facultyDepartment?: string;
+  }) => {
     await delay(MOCK_DELAY);
     let user = getActiveMockUser();
     if (data?.role === 'student' || data?.role === 'teacher' || data?.role === 'admin') {
@@ -358,7 +368,12 @@ export const mockApiService = {
     return { data: getActiveMockUser() };
   },
 
-  updateProfile: async (data: Partial<User>) => {
+  updateProfile: async (
+    data: Omit<Partial<User>, 'course' | 'facultyDepartment'> & {
+      course?: User['course'] | '';
+      facultyDepartment?: User['facultyDepartment'] | '';
+    }
+  ) => {
     await delay(MOCK_DELAY);
     const active = getActiveMockUser();
     const activeId = getEntityId(active);
@@ -369,12 +384,35 @@ export const mockApiService = {
     if (data.bio !== undefined) target.bio = data.bio;
     if (data.contactInformation !== undefined) target.contactInformation = data.contactInformation;
     if (data.profilePicture !== undefined) target.profilePicture = data.profilePicture;
+    if (data.course !== undefined) {
+      target.course = data.course === '' ? undefined : data.course;
+    }
+    if (data.facultyDepartment !== undefined) {
+      target.facultyDepartment =
+        data.facultyDepartment === '' ? undefined : data.facultyDepartment;
+    }
 
     const updated = { ...target };
     syncAuthorSnapshots(updated);
     return {
       data: {
         message: 'Profile updated successfully',
+        user: updated,
+      },
+    };
+  },
+
+  completeOnboarding: async () => {
+    await delay(MOCK_DELAY);
+    const active = getActiveMockUser();
+    const activeId = getEntityId(active);
+    const idx = usersState.findIndex((u) => matchesId(u, activeId));
+    const target = idx >= 0 ? usersState[idx] : active;
+    target.onboardingCompleted = true;
+    const updated = { ...target };
+    return {
+      data: {
+        message: 'Onboarding completed',
         user: updated,
       },
     };

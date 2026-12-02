@@ -20,7 +20,13 @@ import ProfilePictureUploader from '../components/ProfilePictureUploader';
 import { ProfileCardSkeleton, PostSkeleton } from '../components/SkeletonLoader';
 import { useSession } from '../contexts/SessionContext';
 import { cache, CACHE_TTL } from '../utils/cache';
-import type { User, Post as PostType } from '../types';
+import {
+  STUDENT_COURSES,
+  FACULTY_DEPARTMENTS,
+  getUserAcademicBadge,
+  getUserAcademicFullLabel,
+} from '../config/academic';
+import type { User, Post as PostType, StudentCourse, FacultyDepartment } from '../types';
 
 type ProfileTab = 'posts' | 'about';
 
@@ -81,6 +87,8 @@ const Profile: React.FC = () => {
     bio: '',
     profilePicture: '',
     contactInformation: '',
+    course: '' as StudentCourse | '',
+    facultyDepartment: '' as FacultyDepartment | '',
   });
 
   const sessionUserId = sessionUser?._id || sessionUser?.id || '';
@@ -92,6 +100,8 @@ const Profile: React.FC = () => {
       bio: target.bio || '',
       profilePicture: target.profilePicture || '',
       contactInformation: target.contactInformation || '',
+      course: target.course || '',
+      facultyDepartment: target.facultyDepartment || '',
     });
   }, []);
 
@@ -265,7 +275,9 @@ const Profile: React.FC = () => {
       formData.email.trim() !== (user.email || '') ||
       formData.bio.trim() !== (user.bio || '') ||
       formData.profilePicture !== (user.profilePicture || '') ||
-      formData.contactInformation.trim() !== (user.contactInformation || '')
+      formData.contactInformation.trim() !== (user.contactInformation || '') ||
+      formData.course !== (user.course || '') ||
+      formData.facultyDepartment !== (user.facultyDepartment || '')
     );
   };
 
@@ -282,17 +294,23 @@ const Profile: React.FC = () => {
 
     setSaving(true);
     try {
-      const payload = {
-        ...formData,
+      const payload: Record<string, unknown> = {
         name: formData.name.trim(),
         email: formData.email.trim(),
         bio: formData.bio.trim(),
+        profilePicture: formData.profilePicture,
         contactInformation: formData.contactInformation.trim(),
       };
+      if (user?.role === 'student') {
+        payload.course = formData.course;
+      } else if (user?.role === 'teacher') {
+        payload.facultyDepartment = formData.facultyDepartment;
+      }
       const response = await authService.updateProfile(payload);
       const updatedUser: User = response.data.user;
       setUser(updatedUser);
       cache.set('my_profile', updatedUser, CACHE_TTL.PROFILE);
+      cache.invalidate('users_list');
       updateUserData(updatedUser);
       setSuccess('Profile updated successfully.');
       closeEditDialog();
@@ -312,7 +330,7 @@ const Profile: React.FC = () => {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -430,6 +448,16 @@ const Profile: React.FC = () => {
           <div className="profile-identity">
             <h1 className="profile-name">{user.name}</h1>
             <span className={getRolePillClass(user.role)}>{user.role}</span>
+            {getUserAcademicBadge(user) && (
+              <span
+                className={`academic-pill ${
+                  user.role === 'teacher' ? 'academic-pill--dept' : 'academic-pill--course'
+                }`}
+                title={getUserAcademicFullLabel(user) || undefined}
+              >
+                {getUserAcademicBadge(user)}
+              </span>
+            )}
           </div>
 
           {user.bio ? (
@@ -583,10 +611,54 @@ const Profile: React.FC = () => {
               </dd>
             </div>
 
+            {user.role === 'student' && (
+              <div className="profile-about-row">
+                <dt className="profile-about-label">
+                  <FiBookOpen size={15} aria-hidden="true" />
+                  Course
+                </dt>
+                <dd className="profile-about-value">
+                  {getUserAcademicFullLabel(user) ? (
+                    getUserAcademicFullLabel(user)
+                  ) : (
+                    <button
+                      type="button"
+                      className="profile-about-add-btn"
+                      onClick={openEditDialog}
+                    >
+                      Select your CCIT course
+                    </button>
+                  )}
+                </dd>
+              </div>
+            )}
+
+            {user.role === 'teacher' && (
+              <div className="profile-about-row">
+                <dt className="profile-about-label">
+                  <FiBookOpen size={15} aria-hidden="true" />
+                  Faculty Dept.
+                </dt>
+                <dd className="profile-about-value">
+                  {getUserAcademicFullLabel(user) ? (
+                    getUserAcademicFullLabel(user)
+                  ) : (
+                    <button
+                      type="button"
+                      className="profile-about-add-btn"
+                      onClick={openEditDialog}
+                    >
+                      Assign IT or CS Faculty Dept.
+                    </button>
+                  )}
+                </dd>
+              </div>
+            )}
+
             <div className="profile-about-row">
               <dt className="profile-about-label">
                 <FiBookOpen size={15} aria-hidden="true" />
-                Department
+                College
               </dt>
               <dd className="profile-about-value">
                 College of Computing and Information Technologies, National University Manila
@@ -697,6 +769,46 @@ const Profile: React.FC = () => {
                 />
               </div>
             </div>
+
+            {user.role === 'student' && (
+              <div className="page-dialog__field">
+                <label htmlFor="ep-course">Course / Program (NU Manila CCIT)</label>
+                <select
+                  id="ep-course"
+                  name="course"
+                  value={formData.course}
+                  onChange={handleChange}
+                  className="input"
+                >
+                  <option value="">Select a course...</option>
+                  {STUDENT_COURSES.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.shortLabel} — {opt.fullLabel}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {user.role === 'teacher' && (
+              <div className="page-dialog__field">
+                <label htmlFor="ep-faculty-dept">Faculty Department</label>
+                <select
+                  id="ep-faculty-dept"
+                  name="facultyDepartment"
+                  value={formData.facultyDepartment}
+                  onChange={handleChange}
+                  className="input"
+                >
+                  <option value="">Select faculty department...</option>
+                  {FACULTY_DEPARTMENTS.map((dept) => (
+                    <option key={dept.value} value={dept.value}>
+                      {dept.fullLabel}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             <div className="page-dialog__field">
               <label htmlFor="ep-bio">Bio</label>

@@ -1,6 +1,7 @@
 import { body, param, query, validationResult } from 'express-validator';
 import { Request, Response, NextFunction } from 'express';
 import { logger } from '../utils/logger';
+import { STUDENT_COURSES, FACULTY_DEPARTMENTS } from '../utils/academic';
 
 const DEFAULT_ALLOWED_IMAGE_HOSTS = [
   'storage.googleapis.com',
@@ -81,12 +82,24 @@ export const validateProfileUpdate = [
     .optional()
     .trim()
     .isLength({ max: 200 }).withMessage('Contact information must not exceed 200 characters'),
+  body('course')
+    .optional({ values: 'falsy' })
+    .isString().withMessage('Course must be a string')
+    .isIn([...STUDENT_COURSES])
+    .withMessage(`Course must be one of: ${STUDENT_COURSES.join(', ')}`),
+  body('facultyDepartment')
+    .optional({ values: 'falsy' })
+    .isString().withMessage('Faculty department must be a string')
+    .isIn([...FACULTY_DEPARTMENTS])
+    .withMessage(`Faculty department must be one of: ${FACULTY_DEPARTMENTS.join(', ')}`),
   handleValidationErrors
 ];
 
 /**
  * Validation rules for syncing Firebase user profile.
  * - name: Optional string, trimmed, 1-100 characters
+ * - course: Optional NU Manila CCIT student course
+ * - facultyDepartment: Optional IT or CS faculty department
  */
 export const validateSyncProfile = [
   body('name')
@@ -94,6 +107,16 @@ export const validateSyncProfile = [
     .isString().withMessage('Name must be a string')
     .trim()
     .isLength({ min: 1, max: 100 }).withMessage('Name must be between 1 and 100 characters'),
+  body('course')
+    .optional({ values: 'falsy' })
+    .isString().withMessage('Course must be a string')
+    .isIn([...STUDENT_COURSES])
+    .withMessage(`Course must be one of: ${STUDENT_COURSES.join(', ')}`),
+  body('facultyDepartment')
+    .optional({ values: 'falsy' })
+    .isString().withMessage('Faculty department must be a string')
+    .isIn([...FACULTY_DEPARTMENTS])
+    .withMessage(`Faculty department must be one of: ${FACULTY_DEPARTMENTS.join(', ')}`),
   handleValidationErrors
 ];
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   FiBookmark,
@@ -7,9 +7,14 @@ import {
   FiMessageSquare,
   FiBell,
   FiShield,
+  FiPlay,
 } from 'react-icons/fi';
 import { FaHeart } from 'react-icons/fa';
 import ThemeToggle from '../components/ThemeToggle';
+import landingStudentWave from '../assets/avatars/landing-student-wave.webp';
+import landingStudentNotebook from '../assets/avatars/landing-student-notebook.webp';
+import landingTeacherThumbsUp from '../assets/avatars/landing-teacher-thumbs-up.webp';
+import landingTeacherPresent from '../assets/avatars/landing-teacher-present.webp';
 import '../styles/LandingPage.css';
 
 const NU_SHIELD_URL = 'https://upload.wikimedia.org/wikipedia/commons/9/90/NU_shield.svg';
@@ -53,7 +58,89 @@ const FEATURES = [
   },
 ];
 
+const LAUNCH_VIDEO_SRC =
+  process.env.REACT_APP_LAUNCH_VIDEO_URL ||
+  'https://storage.googleapis.com/ccit-wall.firebasestorage.app/public-assets/ccit-wall-launch-16x9.mp4';
+const LAUNCH_VIDEO_POSTER = `${process.env.PUBLIC_URL}/media/ccit-wall-launch-poster.jpg`;
+
+const VIDEO_PERSPECTIVES = [
+  {
+    badge: 'Faculty',
+    roleClass: 'role-pill--teacher',
+    title: 'Pinned Announcements',
+    detail: 'Dr. Maria Santos publishes the CompLab 3 lab briefing and replies inline.',
+  },
+  {
+    badge: 'BSIT',
+    roleClass: 'role-pill--student',
+    title: 'Instant Reactions',
+    detail: 'Pedro Reyes opens the Announcements tab and reacts to the briefing.',
+  },
+  {
+    badge: 'BSCS',
+    roleClass: 'role-pill--student',
+    title: 'Tour & Thread Q&A',
+    detail: 'Mika Cruz registers, explores the Student Guide, and asks about cross-program teams.',
+  },
+];
+
 const LandingPage: React.FC = () => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [hasStartedVideo, setHasStartedVideo] = useState(false);
+
+  // Progressive IntersectionObserver fallback for browsers without native <video loading="lazy">
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const supportsNativeLazyMedia =
+      typeof HTMLMediaElement !== 'undefined' &&
+      Object.prototype.hasOwnProperty.call(HTMLMediaElement.prototype, 'loading');
+
+    if (supportsNativeLazyMedia || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    const deferredPoster = video.getAttribute('poster');
+    if (deferredPoster) {
+      video.dataset.poster = deferredPoster;
+      video.removeAttribute('poster');
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          if (video.dataset.poster) {
+            video.poster = video.dataset.poster;
+            delete video.dataset.poster;
+          }
+          obs.unobserve(video);
+        }
+      },
+      { rootMargin: '200px 0px' }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  const handlePlayLaunchVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.dataset.poster) {
+      video.poster = video.dataset.poster;
+      delete video.dataset.poster;
+    }
+    setHasStartedVideo(true);
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Native controls remain visible if browser blocks programmatic playback
+      });
+    }
+  };
+
   return (
     <div className="landing-page">
       <a href="#landing-main" className="landing-skip-link">
@@ -106,34 +193,87 @@ const LandingPage: React.FC = () => {
           <div className="landing-hero__bg" aria-hidden="true" />
 
           <div className="landing-hero__container">
-            <div className="landing-hero__center">
-              <div className="landing-hero__crest">
+            <div className="landing-hero__stage">
+              <div className="landing-hero__avatars landing-hero__avatars--students" aria-hidden="true">
                 <img
-                  src={NU_SHIELD_URL}
-                  alt="National University Shield"
-                  width={38}
-                  height={38}
-                  className="landing-hero__logo-img"
+                  src={landingStudentWave}
+                  alt=""
+                  aria-hidden="true"
+                  width={342}
+                  height={752}
+                  decoding="async"
+                  draggable={false}
+                  className="landing-hero__avatar"
+                />
+                <img
+                  src={landingStudentNotebook}
+                  alt=""
+                  aria-hidden="true"
+                  width={334}
+                  height={752}
+                  decoding="async"
+                  draggable={false}
+                  className="landing-hero__avatar"
                 />
               </div>
 
-              <h1 id="landing-main" tabIndex={-1} className="landing-hero__title">
-                Connect, share, and learn{' '}
-                <span className="landing-hero__title-accent">all in one place</span>
-              </h1>
+              <div className="landing-hero__center">
+                <div className="landing-hero__crest">
+                  <img
+                    src={NU_SHIELD_URL}
+                    alt="National University Shield"
+                    width={38}
+                    height={38}
+                    className="landing-hero__logo-img"
+                  />
+                </div>
 
-              <p className="landing-hero__subtitle">
-                The campus bulletin board built for National University Manila&apos;s College of
-                Computing and Information Technologies.
-              </p>
+                <h1 id="landing-main" tabIndex={-1} className="landing-hero__title">
+                  Connect, share, and learn{' '}
+                  <span className="landing-hero__title-accent">all in one place</span>
+                </h1>
 
-              <div className="landing-hero__actions">
-                <Link to="/register" className="landing-hero__btn-primary">
-                  Get Started Free
-                </Link>
-                <Link to="/login" className="landing-hero__btn-secondary">
-                  Sign in
-                </Link>
+                <p className="landing-hero__subtitle">
+                  The campus bulletin board built for National University Manila&apos;s College of
+                  Computing and Information Technologies.
+                </p>
+
+                <div className="landing-hero__actions">
+                  <Link to="/register" className="landing-hero__btn-primary">
+                    Get Started Free
+                  </Link>
+                  <Link to="/login" className="landing-hero__btn-secondary">
+                    Sign in
+                  </Link>
+                </div>
+
+                <a href="#launch-video" className="landing-hero__video-link">
+                  <FiPlay size={14} aria-hidden="true" />
+                  <span>Watch the 64-second launch video</span>
+                </a>
+              </div>
+
+              <div className="landing-hero__avatars landing-hero__avatars--teachers" aria-hidden="true">
+                <img
+                  src={landingTeacherThumbsUp}
+                  alt=""
+                  aria-hidden="true"
+                  width={308}
+                  height={752}
+                  decoding="async"
+                  draggable={false}
+                  className="landing-hero__avatar"
+                />
+                <img
+                  src={landingTeacherPresent}
+                  alt=""
+                  aria-hidden="true"
+                  width={300}
+                  height={752}
+                  decoding="async"
+                  draggable={false}
+                  className="landing-hero__avatar"
+                />
               </div>
             </div>
 
@@ -145,7 +285,7 @@ const LandingPage: React.FC = () => {
                   <span />
                   <span />
                 </div>
-                <span className="hero-preview__url">ccit-wall.nu-manila.edu.ph/feed</span>
+                <span className="hero-preview__url">CCIT Wall &middot; Feed</span>
                 <span className="hero-preview__campus">NU Manila CCIT</span>
               </div>
 
@@ -226,6 +366,85 @@ const LandingPage: React.FC = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Launch Video Section */}
+        <section className="landing-video" id="launch-video" aria-labelledby="launch-video-heading">
+          <div className="landing-section__container">
+            <div className="landing-section__header landing-video__header">
+              <span className="stamp stamp--gold landing-video__eyebrow">
+                Launch Film &middot; 1:04
+              </span>
+              <h2 id="launch-video-heading" className="landing-section__title">
+                One campus notice. Three perspectives.
+              </h2>
+              <p className="landing-section__subtitle">
+                Watch all four animated CCIT Wall avatars guide a real walkthrough from pinned
+                faculty announcement to student reactions and thread replies.
+              </p>
+            </div>
+
+            <div className="landing-video__frame">
+              <div className="hero-preview__bar landing-video__bar">
+                <div className="hero-preview__dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <span className="hero-preview__url">CCIT Wall &middot; Launch Video</span>
+                <span className="hero-preview__campus">1080p &middot; 01:04</span>
+              </div>
+
+              <div className="landing-video__player-wrap">
+                <video
+                  ref={videoRef}
+                  className="landing-video__player"
+                  controls
+                  playsInline
+                  width={1920}
+                  height={1080}
+                  preload="none"
+                  poster={LAUNCH_VIDEO_POSTER}
+                  aria-label="CCIT Wall 64-second launch video"
+                  onPlay={() => setHasStartedVideo(true)}
+                  {...({ loading: 'lazy' } as Record<string, string>)}
+                >
+                  <source src={LAUNCH_VIDEO_SRC} type="video/mp4" />
+                  Your browser does not support embedded MP4 videos.{' '}
+                  <a href={LAUNCH_VIDEO_SRC}>Download the CCIT Wall launch video</a>.
+                </video>
+
+                {!hasStartedVideo && (
+                  <button
+                    type="button"
+                    className="landing-video__play-overlay"
+                    onClick={handlePlayLaunchVideo}
+                    aria-label="Play the 64-second CCIT Wall launch video"
+                  >
+                    <span className="landing-video__play-btn" aria-hidden="true">
+                      <FiPlay size={20} />
+                    </span>
+                    <span className="landing-video__play-label">Play launch video (1:04)</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="landing-video__highlights">
+              {VIDEO_PERSPECTIVES.map((item) => (
+                <div key={item.badge} className="paper landing-video__highlight">
+                  <span className={`role-pill ${item.roleClass}`}>{item.badge}</span>
+                  <h3 className="landing-video__highlight-title">{item.title}</h3>
+                  <p className="landing-video__highlight-text">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="landing-video__credit">
+              Music: &ldquo;Enter the Party&rdquo; by Kevin MacLeod (Incompetech), licensed under CC
+              BY 4.0.
+            </p>
           </div>
         </section>
 

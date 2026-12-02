@@ -1,5 +1,7 @@
 import { Request, Response } from 'express';
 import User from '../models/User';
+import { STUDENT_COURSES, FACULTY_DEPARTMENTS } from '../utils/academic';
+import type { StudentCourse, FacultyDepartment } from '../utils/academic';
 import { adminAuth } from '../utils/firebase';
 import { logger } from '../utils/logger';
 import { uploadProfilePicture, extractStoragePath, deleteFile } from '../utils/storage';
@@ -8,7 +10,14 @@ import { uploadProfilePicture, extractStoragePath, deleteFile } from '../utils/s
  * Fields safe to expose on directory / search / public profile endpoints.
  * Excludes internal identity fields (firebaseUid, authProvider, emailVerified, __v).
  */
-const PUBLIC_USER_SELECT = '_id name email role bio profilePicture contactInformation createdAt updatedAt';
+const PUBLIC_USER_SELECT =
+  '_id name email role course facultyDepartment bio profilePicture contactInformation createdAt updatedAt';
+
+const isValidStudentCourse = (value: unknown): value is StudentCourse =>
+  typeof value === 'string' && (STUDENT_COURSES as readonly string[]).includes(value);
+
+const isValidFacultyDepartment = (value: unknown): value is FacultyDepartment =>
+  typeof value === 'string' && (FACULTY_DEPARTMENTS as readonly string[]).includes(value);
 
 /** Maximum accepted length for search queries (ReDoS / DoS hardening). */
 const MAX_SEARCH_QUERY_LENGTH = 100;
@@ -92,8 +101,10 @@ export const syncProfile = async (req: Request, res: Response) => {
     // Determine auth provider
     const signInProvider = firebase?.sign_in_provider || 'password';
 
-    // Only the display name is accepted from the body (role is intentionally ignored)
+    // Only display name and academic designation are accepted from the body (role is intentionally ignored)
     const requestedName: unknown = req.body?.name;
+    const requestedCourse: unknown = req.body?.course;
+    const requestedFacultyDept: unknown = req.body?.facultyDepartment;
 
     // 1. Look up by Firebase UID first
     let user = await User.findOne({ firebaseUid: uid });
@@ -129,6 +140,11 @@ export const syncProfile = async (req: Request, res: Response) => {
         authProvider: signInProvider,
         emailVerified: email_verified === true,
         role: userRole,
+        course: userRole === 'student' && isValidStudentCourse(requestedCourse) ? requestedCourse : undefined,
+        facultyDepartment:
+          userRole === 'teacher' && isValidFacultyDepartment(requestedFacultyDept)
+            ? requestedFacultyDept
+            : undefined,
         profilePicture: picture || undefined,
       });
 
@@ -176,11 +192,14 @@ export const syncProfile = async (req: Request, res: Response) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        course: user.course,
+        facultyDepartment: user.facultyDepartment,
         profilePicture: user.profilePicture,
         emailVerified: user.emailVerified,
         authProvider: user.authProvider,
         bio: user.bio,
         contactInformation: user.contactInformation,
+        onboardingCompleted: Boolean(user.onboardingCompleted),
       },
     });
   } catch (error: unknown) {
@@ -214,16 +233,37 @@ export const updateProfile = async (req: Request, res: Response) => {
     if (!req.user) {
       return res.status(401).json({ message: 'Unauthorized' });
     }
-    const { name, bio, profilePicture, contactInformation } = req.body ?? {};
+    const { name, bio, profilePicture, contactInformation, course, facultyDepartment } = req.body ?? {};
 
     // Only include fields that were actually provided (never overwrite with undefined)
     const update: Record<string, unknown> = {};
+    const unset: Record<string, 1> = {};
     if (name !== undefined) update.name = name;
     if (bio !== undefined) update.bio = bio;
     if (profilePicture !== undefined) update.profilePicture = profilePicture;
     if (contactInformation !== undefined) update.contactInformation = contactInformation;
 
-    const user = await User.findByIdAndUpdate(req.user.userId, { $set: update }, {
+    if (course !== undefined) {
+      if (course === '' || course === null) {
+        unset.course = 1;
+      } else if (isValidStudentCourse(course)) {
+        update.course = course;
+      }
+    }
+
+    if (facultyDepartment !== undefined) {
+      if (facultyDepartment === '' || facultyDepartment === null) {
+        unset.facultyDepartment = 1;
+      } else if (isValidFacultyDepartment(facultyDepartment)) {
+        update.facultyDepartment = facultyDepartment;
+      }
+    }
+
+    const updateOps: Record<string, unknown> = {};
+    if (Object.keys(update).length > 0) updateOps.$set = update;
+    if (Object.keys(unset).length > 0) updateOps.$unset = unset;
+
+    const user = await User.findByIdAndUpdate(req.user.userId, updateOps, {
       new: true,
       runValidators: true,
     }).select('-__v');
@@ -236,6 +276,48 @@ export const updateProfile = async (req: Request, res: Response) => {
   } catch (error) {
     logger.error('Profile update failed', error instanceof Error ? error : new Error('Unknown error'));
     res.status(500).json({ message: 'An error occurred while updating profile' });
+  }
+};
+
+export const completeOnboarding = async (req: Request, res: Response) => {
+  try {
+    if (!req.user) {
+      return res.status(401).json({ message: 'Unauthorized' });
+    }
+
+    const user = await User.findByIdAndUpdate(
+      req.user.userId,
+      { $set: { onboardingCompleted: true } },
+      { new: true }
+    ).select('-__v');
+
+    if (!user) {
+      return res.status(404).json({ message: 'User not found' });
+    }
+
+    res.json({
+      message: 'Onboarding completed',
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        course: user.course,
+        facultyDepartment: user.facultyDepartment,
+        profilePicture: user.profilePicture,
+        emailVerified: user.emailVerified,
+        authProvider: user.authProvider,
+        bio: user.bio,
+        contactInformation: user.contactInformation,
+        onboardingCompleted: Boolean(user.onboardingCompleted),
+      },
+    });
+  } catch (error) {
+    logger.error(
+      'Complete onboarding failed',
+      error instanceof Error ? error : new Error('Unknown error')
+    );
+    res.status(500).json({ message: 'An error occurred while updating onboarding status' });
   }
 };
 
@@ -342,11 +424,14 @@ export const updateProfilePicture = async (req: Request, res: Response) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        course: user.course,
+        facultyDepartment: user.facultyDepartment,
         profilePicture: user.profilePicture,
         emailVerified: user.emailVerified,
         authProvider: user.authProvider,
         bio: user.bio,
         contactInformation: user.contactInformation,
+        onboardingCompleted: Boolean(user.onboardingCompleted),
       },
     });
   } catch (error: any) {
