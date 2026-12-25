@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
-import { FiAlertTriangle, FiTrash2, FiX } from 'react-icons/fi';
+import { AlertTriangleIcon, TrashIcon, CloseIcon } from './icons';
 
 export type ConfirmDialogVariant = 'danger' | 'warning' | 'info';
 
@@ -58,12 +58,12 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   const getIcon = () => {
     switch (variant) {
       case 'danger':
-        return <FiTrash2 size={24} />;
+        return <TrashIcon size={24} />;
       case 'warning':
-        return <FiAlertTriangle size={24} />;
+        return <AlertTriangleIcon size={24} />;
       case 'info':
       default:
-        return <FiAlertTriangle size={24} />;
+        return <AlertTriangleIcon size={24} />;
     }
   };
 
@@ -71,7 +71,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
     <div className="confirm-dialog-backdrop" onClick={handleBackdropClick}>
       <div className={`confirm-dialog confirm-dialog-${variant}`} role="dialog" aria-modal="true">
         <button className="confirm-dialog-close" onClick={onCancel} aria-label="Close">
-          <FiX size={20} />
+          <CloseIcon size={20} />
         </button>
         
         <div className="confirm-dialog-content">

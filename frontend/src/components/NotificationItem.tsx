@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiHeart, FiMessageCircle, FiBell, FiTrash2 } from 'react-icons/fi';
+import { HeartIcon, CommentIcon, BellIcon, TrashIcon } from './icons';
 import type { Notification } from '../types';
 
 export interface NotificationItemProps {
@@ -71,7 +71,7 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
             className="notif-row__type-badge notif-row__type-badge--like"
             aria-hidden="true"
           >
-            <FiHeart size={11} />
+            <HeartIcon size={11} />
           </span>
         );
       case 'post_commented':
@@ -80,7 +80,7 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
             className="notif-row__type-badge notif-row__type-badge--comment"
             aria-hidden="true"
           >
-            <FiMessageCircle size={11} />
+            <CommentIcon size={11} />
           </span>
         );
       case 'post_reaction':
@@ -92,7 +92,7 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
             {notification.reactionEmoji ? (
               <span className="notif-row__emoji">{notification.reactionEmoji}</span>
             ) : (
-              <FiHeart size={11} />
+              <HeartIcon size={11} />
             )}
           </span>
         );
@@ -102,7 +102,7 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
             className="notif-row__type-badge notif-row__type-badge--default"
             aria-hidden="true"
           >
-            <FiBell size={11} />
+            <BellIcon size={11} />
           </span>
         );
     }
@@ -229,7 +229,7 @@ const NotificationItem: React.FC<NotificationItemProps> = ({
           aria-label="Delete notification"
           title="Delete notification"
         >
-          <FiTrash2 size={15} />
+          <TrashIcon size={15} />
         </button>
       )}
     </div>

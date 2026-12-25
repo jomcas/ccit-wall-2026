@@ -8,17 +8,17 @@ import {
   GoogleAuthProvider,
 } from 'firebase/auth';
 import {
-  FiUserPlus,
-  FiUser,
-  FiMail,
-  FiLock,
-  FiEye,
-  FiEyeOff,
-  FiCheck,
-  FiCircle,
-  FiBookOpen,
-  FiUsers,
-} from 'react-icons/fi';
+  UserPlusIcon,
+  UserIcon,
+  MailIcon,
+  LockIcon,
+  EyeIcon,
+  EyeOffIcon,
+  CheckIcon,
+  CircleIcon,
+  BookOpenIcon,
+  UsersIcon,
+} from '../components/icons';
 import { auth } from '../config/firebase';
 import { useSession } from '../contexts/SessionContext';
 import { STUDENT_COURSES, FACULTY_DEPARTMENTS } from '../config/academic';
@@ -273,7 +273,7 @@ const Register: React.FC = () => {
             onClick={() => setRole('student')}
             aria-pressed={role === 'student'}
           >
-            <FiBookOpen size={16} aria-hidden="true" /> Student
+            <BookOpenIcon size={16} aria-hidden="true" /> Student
           </button>
           <button
             type="button"
@@ -281,7 +281,7 @@ const Register: React.FC = () => {
             onClick={() => setRole('teacher')}
             aria-pressed={role === 'teacher'}
           >
-            <FiUsers size={16} aria-hidden="true" /> Teacher
+            <UsersIcon size={16} aria-hidden="true" /> Teacher
           </button>
         </div>
         <p className="auth-field__hint">Applies to both Google sign-up and email registration.</p>
@@ -366,7 +366,7 @@ const Register: React.FC = () => {
         <div className={`form-group ${fieldErrors.name ? 'form-group--error' : ''}`}>
           <label htmlFor="register-name">Full name</label>
           <div className="input-with-icon">
-            <FiUser className="input-icon" size={18} aria-hidden="true" />
+            <UserIcon className="input-icon" size={18} aria-hidden="true" />
             <input
               ref={nameRef}
               id="register-name"
@@ -393,7 +393,7 @@ const Register: React.FC = () => {
         <div className={`form-group ${fieldErrors.email ? 'form-group--error' : ''}`}>
           <label htmlFor="register-email">Email</label>
           <div className="input-with-icon">
-            <FiMail className="input-icon" size={18} aria-hidden="true" />
+            <MailIcon className="input-icon" size={18} aria-hidden="true" />
             <input
               ref={emailRef}
               id="register-email"
@@ -421,7 +421,7 @@ const Register: React.FC = () => {
         <div className={`form-group ${fieldErrors.password ? 'form-group--error' : ''}`}>
           <label htmlFor="register-password">Password</label>
           <div className="input-with-icon">
-            <FiLock className="input-icon" size={18} aria-hidden="true" />
+            <LockIcon className="input-icon" size={18} aria-hidden="true" />
             <input
               ref={passwordRef}
               id="register-password"
@@ -445,9 +445,9 @@ const Register: React.FC = () => {
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? (
-                <FiEyeOff size={18} aria-hidden="true" />
+                <EyeOffIcon size={18} aria-hidden="true" />
               ) : (
-                <FiEye size={18} aria-hidden="true" />
+                <EyeIcon size={18} aria-hidden="true" />
               )}
             </button>
           </div>
@@ -467,9 +467,9 @@ const Register: React.FC = () => {
                   className={`pw-rule ${isMet ? 'pw-rule--met' : ''} ${req.fullWidth ? 'pw-rule--full' : ''}`}
                 >
                   {isMet ? (
-                    <FiCheck size={13} className="pw-rule__icon" aria-hidden="true" />
+                    <CheckIcon size={13} className="pw-rule__icon" aria-hidden="true" />
                   ) : (
-                    <FiCircle size={12} className="pw-rule__icon" aria-hidden="true" />
+                    <CircleIcon size={12} className="pw-rule__icon" aria-hidden="true" />
                   )}
                   <span>{req.label}</span>
                 </li>
@@ -483,7 +483,7 @@ const Register: React.FC = () => {
           className="auth-form__submit"
           disabled={loading || !allPasswordRequirementsMet}
         >
-          <FiUserPlus size={16} aria-hidden="true" />{' '}
+          <UserPlusIcon size={16} aria-hidden="true" />{' '}
           {loading ? 'Creating Account...' : 'Create Account'}
         </button>
       </form>

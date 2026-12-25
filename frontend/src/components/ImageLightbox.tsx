@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
-import { FiX, FiChevronLeft, FiChevronRight } from 'react-icons/fi';
+import { CloseIcon, ChevronLeftIcon, ChevronRightIcon } from './icons';
 
 interface ImageLightboxProps {
   images: string[];
@@ -68,7 +68,7 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
     <div className="lightbox-overlay" onClick={handleBackdropClick}>
       {/* Close button */}
       <button className="lightbox-close" onClick={onClose} aria-label="Close">
-        <FiX size={24} />
+        <CloseIcon size={24} />
       </button>
 
       {/* Previous button */}
@@ -78,7 +78,7 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
           onClick={handlePrevious}
           aria-label="Previous image"
         >
-          <FiChevronLeft size={32} />
+          <ChevronLeftIcon size={32} />
         </button>
       )}
 
@@ -105,7 +105,7 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
           onClick={handleNext}
           aria-label="Next image"
         >
-          <FiChevronRight size={32} />
+          <ChevronRightIcon size={32} />
         </button>
       )}
 

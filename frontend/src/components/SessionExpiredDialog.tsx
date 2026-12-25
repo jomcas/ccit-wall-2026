@@ -1,5 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
-import { FiLogOut, FiLogIn } from 'react-icons/fi';
+import { LogOutIcon, LogInIcon } from './icons';
 
 interface SessionExpiredDialogProps {
   isOpen: boolean;
@@ -39,7 +39,7 @@ const SessionExpiredDialog: React.FC<SessionExpiredDialogProps> = ({
       <div className="session-expired-dialog" role="dialog" aria-modal="true">
         <div className="session-expired-content">
           <div className="session-expired-icon">
-            <FiLogOut size={32} />
+            <LogOutIcon size={32} />
           </div>
           
           <h3 className="session-expired-title">Session Expired</h3>
@@ -54,7 +54,7 @@ const SessionExpiredDialog: React.FC<SessionExpiredDialogProps> = ({
             onClick={onLogin}
             autoFocus
           >
-            <FiLogIn size={18} />
+            <LogInIcon size={18} />
             Log In Again
           </button>
         </div>

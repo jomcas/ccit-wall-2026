@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowLeft } from 'react-icons/fi';
+import { ArrowLeftIcon } from './icons';
 import ThemeToggle from './ThemeToggle';
 
 const NU_SHIELD_URL = 'https://upload.wikimedia.org/wikipedia/commons/9/90/NU_shield.svg';
@@ -17,7 +17,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, title, subtitle }) =>
       {/* Left NU Navy Brand Panel */}
       <aside className="auth-layout__brand" aria-label="CCIT Wall overview">
         <Link to="/" className="auth-brand__back">
-          <FiArrowLeft size={15} aria-hidden="true" />
+          <ArrowLeftIcon size={15} aria-hidden="true" />
           <span>Back to Home</span>
         </Link>
 
@@ -59,7 +59,7 @@ const AuthLayout: React.FC<AuthLayoutProps> = ({ children, title, subtitle }) =>
       <main className="auth-layout__form-panel">
         <div className="auth-panel__topbar">
           <Link to="/" className="auth-panel__mobile-back">
-            <FiArrowLeft size={15} aria-hidden="true" />
+            <ArrowLeftIcon size={15} aria-hidden="true" />
             <span>Back to Home</span>
           </Link>
           <div className="auth-panel__theme-toggle">

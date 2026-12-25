@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation, useSearchParams, useNavigate } from 'react-router-dom';
-import { FiHome, FiUser, FiBell, FiBookOpen, FiInfo, FiShield, FiLogOut } from 'react-icons/fi';
+import { HomeIcon, UserIcon, BellIcon, BookOpenIcon, InfoIcon, ShieldIcon, LogOutIcon } from './icons';
 import { dispatchOpenOnboarding } from './OnboardingModal';
 import { useSession } from '../contexts/SessionContext';
 import { useTheme, ThemeMode } from '../contexts/ThemeContext';
@@ -111,7 +111,7 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
           className={`rail-nav__item ${isActive('/feed') ? 'active' : ''}`}
           aria-current={isActive('/feed') ? 'page' : undefined}
         >
-          <FiHome size={16} aria-hidden="true" />
+          <HomeIcon size={16} aria-hidden="true" />
           <span>Feed</span>
         </Link>
 
@@ -121,7 +121,7 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
           className={`rail-nav__item ${isActive('/profile') ? 'active' : ''}`}
           aria-current={isActive('/profile') ? 'page' : undefined}
         >
-          <FiUser size={16} aria-hidden="true" />
+          <UserIcon size={16} aria-hidden="true" />
           <span>My Profile</span>
         </Link>
 
@@ -131,7 +131,7 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
           className={`rail-nav__item ${isActive('/notifications') ? 'active' : ''}`}
           aria-current={isActive('/notifications') ? 'page' : undefined}
         >
-          <FiBell size={16} aria-hidden="true" />
+          <BellIcon size={16} aria-hidden="true" />
           <span>Notifications</span>
           {unreadCount > 0 && (
             <span className="rail-nav__badge rail-nav__badge--alert">
@@ -146,7 +146,7 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
           className={`rail-nav__item ${isActive('/guide') ? 'active' : ''}`}
           aria-current={isActive('/guide') ? 'page' : undefined}
         >
-          <FiBookOpen size={16} aria-hidden="true" />
+          <BookOpenIcon size={16} aria-hidden="true" />
           <span>User Guide</span>
         </Link>
 
@@ -156,7 +156,7 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
           className={`rail-nav__item ${isActive('/about') ? 'active' : ''}`}
           aria-current={isActive('/about') ? 'page' : undefined}
         >
-          <FiInfo size={16} aria-hidden="true" />
+          <InfoIcon size={16} aria-hidden="true" />
           <span>About CCIT</span>
         </Link>
 
@@ -167,7 +167,7 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
             className={`rail-nav__item ${isActive('/admin') ? 'active' : ''}`}
             aria-current={isActive('/admin') ? 'page' : undefined}
           >
-            <FiShield size={16} aria-hidden="true" />
+            <ShieldIcon size={16} aria-hidden="true" />
             <span>Admin Activity</span>
             <span className="role-pill role-pill--admin rail-nav__pill">Admin</span>
           </Link>
@@ -270,7 +270,7 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
             dispatchOpenOnboarding();
           }}
         >
-          <FiBookOpen size={16} aria-hidden="true" />
+          <BookOpenIcon size={16} aria-hidden="true" />
           <span>Replay welcome tour</span>
         </button>
         <button
@@ -278,7 +278,7 @@ const SidebarLeft: React.FC<SidebarLeftProps> = ({ onLogout, onNavigate, unreadC
           className="rail-nav__item sidebar-mobile-signout"
           onClick={handleMobileSignOut}
         >
-          <FiLogOut size={16} aria-hidden="true" />
+          <LogOutIcon size={16} aria-hidden="true" />
           <span>Sign out</span>
         </button>
       </div>

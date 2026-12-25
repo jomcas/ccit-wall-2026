@@ -1,5 +1,5 @@
 import React, { useState, useRef, useCallback } from 'react';
-import { FiCamera, FiUpload, FiX, FiAlertCircle } from 'react-icons/fi';
+import { CameraIcon, UploadIcon, CloseIcon, AlertCircleIcon } from './icons';
 import { authService } from '../services/api';
 import { useSession } from '../contexts/SessionContext';
 
@@ -120,7 +120,7 @@ const ProfilePictureUploader: React.FC<ProfilePictureUploaderProps> = ({
         {/* Camera badge */}
         {!uploading && (
           <span className="pp-uploader__camera-btn" aria-label="Change profile picture">
-            <FiCamera />
+            <CameraIcon size={16} />
           </span>
         )}
 
@@ -145,7 +145,7 @@ const ProfilePictureUploader: React.FC<ProfilePictureUploaderProps> = ({
       {/* Error message */}
       {error && (
         <div className="pp-uploader__error">
-          <FiAlertCircle size={14} />
+          <AlertCircleIcon size={14} />
           <span>{error}</span>
         </div>
       )}
@@ -158,7 +158,7 @@ const ProfilePictureUploader: React.FC<ProfilePictureUploaderProps> = ({
             className="pp-uploader__upload-btn"
             onClick={handleUpload}
           >
-            <FiUpload size={14} />
+            <UploadIcon size={14} />
             Upload
           </button>
           <button
@@ -166,7 +166,7 @@ const ProfilePictureUploader: React.FC<ProfilePictureUploaderProps> = ({
             className="pp-uploader__cancel-btn"
             onClick={handleCancelPreview}
           >
-            <FiX size={14} />
+            <CloseIcon size={14} />
             Cancel
           </button>
         </div>

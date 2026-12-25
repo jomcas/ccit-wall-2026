@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider } from 'firebase/auth';
-import { FiLogIn, FiMail, FiLock, FiEye, FiEyeOff } from 'react-icons/fi';
+import { LogInIcon, MailIcon, LockIcon, EyeIcon, EyeOffIcon } from '../components/icons';
 import { auth } from '../config/firebase';
 import { useSession } from '../contexts/SessionContext';
 import AuthLayout from '../components/AuthLayout';
@@ -219,7 +219,7 @@ const Login: React.FC = () => {
         <div className={`form-group ${fieldErrors.email ? 'form-group--error' : ''}`}>
           <label htmlFor="login-email">Email</label>
           <div className="input-with-icon">
-            <FiMail className="input-icon" size={18} aria-hidden="true" />
+            <MailIcon className="input-icon" size={18} aria-hidden="true" />
             <input
               ref={emailRef}
               id="login-email"
@@ -252,7 +252,7 @@ const Login: React.FC = () => {
             </Link>
           </div>
           <div className="input-with-icon">
-            <FiLock className="input-icon" size={18} aria-hidden="true" />
+            <LockIcon className="input-icon" size={18} aria-hidden="true" />
             <input
               ref={passwordRef}
               id="login-password"
@@ -275,7 +275,7 @@ const Login: React.FC = () => {
               aria-pressed={showPassword}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
-              {showPassword ? <FiEyeOff size={18} aria-hidden="true" /> : <FiEye size={18} aria-hidden="true" />}
+              {showPassword ? <EyeOffIcon size={18} aria-hidden="true" /> : <EyeIcon size={18} aria-hidden="true" />}
             </button>
           </div>
           {fieldErrors.password && (
@@ -286,7 +286,7 @@ const Login: React.FC = () => {
         </div>
 
         <button type="submit" className="auth-form__submit" disabled={loading}>
-          <FiLogIn size={16} aria-hidden="true" /> {loading ? 'Signing in...' : 'Sign in'}
+          <LogInIcon size={16} aria-hidden="true" /> {loading ? 'Signing in...' : 'Sign in'}
         </button>
       </form>
 

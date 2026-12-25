@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { FiSearch, FiX } from 'react-icons/fi';
+import { SearchIcon, CloseIcon } from '../components/icons';
 import { dispatchOpenOnboarding } from '../components/OnboardingModal';
 import { useSession } from '../contexts/SessionContext';
 
@@ -438,7 +438,7 @@ const Guide: React.FC = () => {
           </div>
 
           <div className="guide-search-wrap">
-            <FiSearch size={15} className="guide-search-wrap__icon" aria-hidden="true" />
+            <SearchIcon size={15} className="guide-search-wrap__icon" aria-hidden="true" />
             <input
               type="search"
               className="input guide-search-input"
@@ -454,7 +454,7 @@ const Guide: React.FC = () => {
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear guide search"
               >
-                <FiX size={14} aria-hidden="true" />
+                <CloseIcon size={14} aria-hidden="true" />
               </button>
             )}
           </div>

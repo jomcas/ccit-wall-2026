@@ -1,15 +1,15 @@
 import React, { useState, useEffect, useCallback, useRef, useId } from 'react';
 import { Link, useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import {
-  FiHome,
-  FiMenu,
-  FiX,
-  FiSearch,
-  FiBell,
-  FiPlus,
-  FiChevronDown,
-  FiCheckCircle,
-} from 'react-icons/fi';
+  HomeIcon,
+  MenuIcon,
+  CloseIcon,
+  SearchIcon,
+  BellIcon,
+  PlusIcon,
+  ChevronDownIcon,
+  CheckCircleIcon,
+} from './icons';
 import SidebarLeft from './SidebarLeft';
 import SidebarRight from './SidebarRight';
 import MobileUserDrawer from './MobileUserDrawer';
@@ -534,7 +534,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
 
         {/* Center: Global Search Pill */}
         <div className="app-header__search">
-          <FiSearch size={16} className="app-header__search-icon" aria-hidden="true" />
+          <SearchIcon size={16} className="app-header__search-icon" aria-hidden="true" />
           <input
             type="search"
             className="app-header__search-input"
@@ -550,7 +550,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
               onClick={handleClearSearch}
               aria-label="Clear search"
             >
-              <FiX size={14} />
+              <CloseIcon size={14} />
             </button>
           )}
         </div>
@@ -563,7 +563,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
             onClick={handleNewPostClick}
             aria-label="Create new post"
           >
-            <FiPlus size={15} aria-hidden="true" />
+            <PlusIcon size={15} aria-hidden="true" />
             <span>New Post</span>
           </button>
 
@@ -576,7 +576,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
             aria-expanded={mobileSearchOpen}
             aria-controls={mobileSearchBarId}
           >
-            <FiSearch size={19} aria-hidden="true" />
+            <SearchIcon size={19} aria-hidden="true" />
           </button>
 
           {/* Mobile Community Users Drawer */}
@@ -593,7 +593,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
             {...({ command: 'toggle-popover', commandfor: notifPopoverId } as Record<string, string>)}
             onClick={handleNotifTriggerClick}
           >
-            <FiBell size={18} aria-hidden="true" />
+            <BellIcon size={18} aria-hidden="true" />
             {unreadCount > 0 && (
               <span className="notif-badge" aria-hidden="true">
                 {unreadCount > 99 ? '99+' : unreadCount}
@@ -616,7 +616,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
                 onClick={handleMarkAllAsRead}
                 disabled={unreadCount === 0}
               >
-                <FiCheckCircle size={13} aria-hidden="true" />
+                <CheckCircleIcon size={13} aria-hidden="true" />
                 <span>Mark all read</span>
               </button>
             </div>
@@ -626,7 +626,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
                 <div className="notif-popover__state">Loading notifications…</div>
               ) : notifications.length === 0 ? (
                 <div className="notif-popover__state">
-                  <FiBell size={22} aria-hidden="true" />
+                  <BellIcon size={22} aria-hidden="true" />
                   <span>No notifications yet</span>
                 </div>
               ) : (
@@ -699,7 +699,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
               </span>
             )}
             <span className="account-trigger__name">{user?.name || 'User'}</span>
-            <FiChevronDown size={14} className="account-trigger__chevron" aria-hidden="true" />
+            <ChevronDownIcon size={14} className="account-trigger__chevron" aria-hidden="true" />
           </button>
 
           <div
@@ -841,7 +841,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
             aria-label="Open navigation menu"
             aria-expanded={mobileMenuOpen}
           >
-            <FiMenu size={20} aria-hidden="true" />
+            <MenuIcon size={20} aria-hidden="true" />
           </button>
         </div>
       </header>
@@ -854,7 +854,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
         aria-label="Mobile search"
       >
         <div className="mobile-search-bar__field">
-          <FiSearch size={16} className="mobile-search-bar__icon" aria-hidden="true" />
+          <SearchIcon size={16} className="mobile-search-bar__icon" aria-hidden="true" />
           <input
             ref={mobileSearchInputRef}
             type="search"
@@ -879,7 +879,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
               }}
               aria-label="Clear search"
             >
-              <FiX size={14} aria-hidden="true" />
+              <CloseIcon size={14} aria-hidden="true" />
             </button>
           )}
         </div>
@@ -917,7 +917,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close navigation menu"
           >
-            <FiX size={18} aria-hidden="true" />
+            <CloseIcon size={18} aria-hidden="true" />
           </button>
           <SidebarLeft
             onLogout={onLogout}
@@ -945,7 +945,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
           aria-current={location.pathname === '/feed' ? 'page' : undefined}
         >
           <span className="mobile-bottom-nav__icon" aria-hidden="true">
-            <FiHome size={20} />
+            <HomeIcon size={20} />
           </span>
           <span>Feed</span>
         </Link>
@@ -956,7 +956,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
           onClick={handleNewPostClick}
           aria-label="Create new post"
         >
-          <FiPlus size={16} aria-hidden="true" />
+          <PlusIcon size={16} aria-hidden="true" />
           <span>Post</span>
         </button>
 
@@ -969,7 +969,7 @@ const Layout: React.FC<LayoutProps> = ({ children, onLogout, showRightSidebar = 
           aria-label={unreadCount > 0 ? `Alerts (${unreadCount} unread)` : 'Alerts'}
         >
           <span className="mobile-bottom-nav__icon" aria-hidden="true">
-            <FiBell size={20} />
+            <BellIcon size={20} />
             {unreadCount > 0 && (
               <span className="notif-badge mobile-bottom-nav__badge">
                 {unreadCount > 99 ? '99+' : unreadCount}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiAlertCircle, FiX, FiAlertTriangle, FiInfo } from 'react-icons/fi';
+import { AlertCircleIcon, CloseIcon, AlertTriangleIcon, InfoIcon } from './icons';
 
 export interface FieldError {
   field: string;
@@ -25,11 +25,11 @@ const AuthErrorAlert: React.FC<AuthErrorAlertProps> = ({ error, onDismiss }) => 
   const getIcon = () => {
     switch (error.type) {
       case 'warning':
-        return <FiAlertTriangle size={20} />;
+        return <AlertTriangleIcon size={20} />;
       case 'info':
-        return <FiInfo size={20} />;
+        return <InfoIcon size={20} />;
       default:
-        return <FiAlertCircle size={20} />;
+        return <AlertCircleIcon size={20} />;
     }
   };
 
@@ -49,7 +49,7 @@ const AuthErrorAlert: React.FC<AuthErrorAlertProps> = ({ error, onDismiss }) => 
             onClick={onDismiss}
             aria-label="Dismiss"
           >
-            <FiX size={18} />
+            <CloseIcon size={18} />
           </button>
         )}
       </div>
@@ -67,7 +67,7 @@ const AuthErrorAlert: React.FC<AuthErrorAlertProps> = ({ error, onDismiss }) => 
       
       {error.suggestion && (
         <p className="auth-error-alert__suggestion">
-          <FiInfo size={14} />
+          <InfoIcon size={14} />
           <span>{error.suggestion}</span>
         </p>
       )}

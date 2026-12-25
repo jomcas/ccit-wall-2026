@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { FiInbox } from 'react-icons/fi';
+import { InboxIcon } from '../components/icons';
 import { postService } from '../services/api';
 import type { Post as PostType } from '../types';
 import PostComponent from '../components/Post';
@@ -313,7 +313,7 @@ const Feed: React.FC = () => {
         </div>
       ) : displayedPosts.length === 0 ? (
         <div className="paper feed-empty">
-          <FiInbox size={40} aria-hidden="true" />
+          <InboxIcon size={40} aria-hidden="true" />
           <h3>
             {searchQuery
               ? 'No matching posts'

@@ -1,19 +1,19 @@
 import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import {
-  FiAlertCircle,
-  FiCheckCircle,
-  FiInbox,
-  FiEdit2,
-  FiCamera,
-  FiMail,
-  FiPhone,
-  FiX,
-  FiUser,
-  FiFileText,
-  FiCalendar,
-  FiBookOpen,
-} from 'react-icons/fi';
+  AlertCircleIcon,
+  CheckCircleIcon,
+  InboxIcon,
+  EditIcon,
+  CameraIcon,
+  MailIcon,
+  PhoneIcon,
+  CloseIcon,
+  UserIcon,
+  FileTextIcon,
+  CalendarIcon,
+  BookOpenIcon,
+} from '../components/icons';
 import { authService, postService } from '../services/api';
 import PostComponent from '../components/Post';
 import ProfilePictureUploader from '../components/ProfilePictureUploader';
@@ -368,7 +368,7 @@ const Profile: React.FC = () => {
     return (
       <section className="profile-page" aria-label="Profile unavailable">
         <div className="paper page-empty-state">
-          <FiAlertCircle size={40} aria-hidden="true" />
+          <AlertCircleIcon size={40} aria-hidden="true" />
           <p className="page-empty-state__title">{error || 'Profile not found'}</p>
           <button
             type="button"
@@ -386,14 +386,14 @@ const Profile: React.FC = () => {
     <section className="profile-page" aria-label="My profile">
       {error && (
         <div className="page-alert page-alert--error" role="alert">
-          <FiAlertCircle size={18} aria-hidden="true" />
+          <AlertCircleIcon size={18} aria-hidden="true" />
           <span>{error}</span>
         </div>
       )}
 
       {success && (
         <div className="page-alert page-alert--success" role="status">
-          <FiCheckCircle size={18} aria-hidden="true" />
+          <CheckCircleIcon size={18} aria-hidden="true" />
           <span>{success}</span>
         </div>
       )}
@@ -429,7 +429,7 @@ const Profile: React.FC = () => {
                 aria-label="Change profile photo"
                 title="Change profile photo"
               >
-                <FiCamera size={14} aria-hidden="true" />
+                <CameraIcon size={14} aria-hidden="true" />
               </button>
             </div>
 
@@ -439,7 +439,7 @@ const Profile: React.FC = () => {
                 className="btn btn--primary btn--sm"
                 onClick={openEditDialog}
               >
-                <FiEdit2 size={14} aria-hidden="true" />
+                <EditIcon size={14} aria-hidden="true" />
                 Edit Profile
               </button>
             </div>
@@ -477,12 +477,12 @@ const Profile: React.FC = () => {
               {totalLikes === 1 ? 'Like received' : 'Likes received'}
             </span>
             <span className="profile-meta-item">
-              <FiMail size={14} aria-hidden="true" />
+              <MailIcon size={14} aria-hidden="true" />
               <span>{user.email}</span>
             </span>
             {user.contactInformation && (
               <span className="profile-meta-item">
-                <FiPhone size={14} aria-hidden="true" />
+                <PhoneIcon size={14} aria-hidden="true" />
                 <span>{user.contactInformation}</span>
               </span>
             )}
@@ -536,7 +536,7 @@ const Profile: React.FC = () => {
             </>
           ) : posts.length === 0 ? (
             <div className="paper page-empty-state">
-              <FiInbox size={40} aria-hidden="true" />
+              <InboxIcon size={40} aria-hidden="true" />
               <p className="page-empty-state__title">No posts yet</p>
               <p className="page-empty-state__sub">
                 Share an announcement, study group, or campus update on CCIT Wall.
@@ -571,7 +571,7 @@ const Profile: React.FC = () => {
           <dl className="profile-about-grid">
             <div className="profile-about-row">
               <dt className="profile-about-label">
-                <FiUser size={15} aria-hidden="true" />
+                <UserIcon size={15} aria-hidden="true" />
                 Role
               </dt>
               <dd className="profile-about-value">
@@ -581,7 +581,7 @@ const Profile: React.FC = () => {
 
             <div className="profile-about-row">
               <dt className="profile-about-label">
-                <FiMail size={15} aria-hidden="true" />
+                <MailIcon size={15} aria-hidden="true" />
                 Email
               </dt>
               <dd className="profile-about-value">
@@ -593,7 +593,7 @@ const Profile: React.FC = () => {
 
             <div className="profile-about-row">
               <dt className="profile-about-label">
-                <FiPhone size={15} aria-hidden="true" />
+                <PhoneIcon size={15} aria-hidden="true" />
                 Contact
               </dt>
               <dd className="profile-about-value">
@@ -614,7 +614,7 @@ const Profile: React.FC = () => {
             {user.role === 'student' && (
               <div className="profile-about-row">
                 <dt className="profile-about-label">
-                  <FiBookOpen size={15} aria-hidden="true" />
+                  <BookOpenIcon size={15} aria-hidden="true" />
                   Course
                 </dt>
                 <dd className="profile-about-value">
@@ -636,7 +636,7 @@ const Profile: React.FC = () => {
             {user.role === 'teacher' && (
               <div className="profile-about-row">
                 <dt className="profile-about-label">
-                  <FiBookOpen size={15} aria-hidden="true" />
+                  <BookOpenIcon size={15} aria-hidden="true" />
                   Faculty Dept.
                 </dt>
                 <dd className="profile-about-value">
@@ -657,7 +657,7 @@ const Profile: React.FC = () => {
 
             <div className="profile-about-row">
               <dt className="profile-about-label">
-                <FiBookOpen size={15} aria-hidden="true" />
+                <BookOpenIcon size={15} aria-hidden="true" />
                 College
               </dt>
               <dd className="profile-about-value">
@@ -668,7 +668,7 @@ const Profile: React.FC = () => {
             {user.bio && (
               <div className="profile-about-row">
                 <dt className="profile-about-label">
-                  <FiFileText size={15} aria-hidden="true" />
+                  <FileTextIcon size={15} aria-hidden="true" />
                   Bio
                 </dt>
                 <dd className="profile-about-value">{user.bio}</dd>
@@ -678,7 +678,7 @@ const Profile: React.FC = () => {
             {memberSince && (
               <div className="profile-about-row">
                 <dt className="profile-about-label">
-                  <FiCalendar size={15} aria-hidden="true" />
+                  <CalendarIcon size={15} aria-hidden="true" />
                   Member Since
                 </dt>
                 <dd className="profile-about-value">{memberSince}</dd>
@@ -706,7 +706,7 @@ const Profile: React.FC = () => {
             onClick={closeEditDialog}
             aria-label="Close edit profile dialog"
           >
-            <FiX size={18} aria-hidden="true" />
+            <CloseIcon size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -714,7 +714,7 @@ const Profile: React.FC = () => {
           <div className="page-dialog__body">
             {dialogError && (
               <div className="page-alert page-alert--error" role="alert">
-                <FiAlertCircle size={16} aria-hidden="true" />
+                <AlertCircleIcon size={16} aria-hidden="true" />
                 <span>{dialogError}</span>
               </div>
             )}

@@ -1,16 +1,16 @@
 import React, { useState, useRef, useCallback, useMemo, useEffect, useId } from 'react';
 import {
-  FiImage,
-  FiX,
-  FiSend,
-  FiLock,
-  FiCheck,
-  FiBookmark,
-  FiUploadCloud,
-  FiChevronDown,
-  FiChevronUp,
-  FiEdit3,
-} from 'react-icons/fi';
+  ImageIcon,
+  CloseIcon,
+  SendIcon,
+  LockIcon,
+  CheckIcon,
+  BookmarkIcon,
+  UploadCloudIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  ComposeIcon,
+} from './icons';
 import { postService } from '../services/api';
 import { useSession } from '../contexts/SessionContext';
 import {
@@ -369,7 +369,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
             className="btn btn--subtle shell-btn-sm"
             onClick={() => openComposer('standard')}
           >
-            <FiEdit3 size={14} aria-hidden="true" />
+            <ComposeIcon size={14} aria-hidden="true" />
             <span>Standard Post</span>
           </button>
 
@@ -379,7 +379,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
               className="btn btn--subtle shell-btn-sm"
               onClick={() => openComposer('announcement')}
             >
-              <FiBookmark size={14} aria-hidden="true" />
+              <BookmarkIcon size={14} aria-hidden="true" />
               <span>Faculty Announcement</span>
             </button>
           )}
@@ -390,7 +390,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
               className="btn btn--subtle shell-btn-sm"
               onClick={() => openComposer('anonymous')}
             >
-              <FiLock size={14} aria-hidden="true" />
+              <LockIcon size={14} aria-hidden="true" />
               <span>Post Anonymously</span>
             </button>
           )}
@@ -400,7 +400,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
             className="btn btn--ghost shell-btn-sm composer-trigger__attach-btn"
             onClick={() => openComposer('photo')}
           >
-            <FiImage size={14} aria-hidden="true" />
+            <ImageIcon size={14} aria-hidden="true" />
             <span>Attach Photo</span>
           </button>
         </div>
@@ -424,7 +424,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
             onClick={closeComposer}
             aria-label="Close composer"
           >
-            <FiX size={18} aria-hidden="true" />
+            <CloseIcon size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -487,7 +487,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
                   aria-pressed={!isAnnouncement}
                   onClick={() => setIsAnnouncement(false)}
                 >
-                  <FiEdit3 size={14} aria-hidden="true" />
+                  <ComposeIcon size={14} aria-hidden="true" />
                   <span>Standard Post</span>
                 </button>
                 <button
@@ -501,7 +501,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
                     setIsAnonymous(false);
                   }}
                 >
-                  <FiBookmark size={14} aria-hidden="true" />
+                  <BookmarkIcon size={14} aria-hidden="true" />
                   <span>Pinned Announcement</span>
                 </button>
               </div>
@@ -552,9 +552,9 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
                 )}
               </span>
               {showStylePicker ? (
-                <FiChevronUp size={16} aria-hidden="true" />
+                <ChevronUpIcon size={16} aria-hidden="true" />
               ) : (
-                <FiChevronDown size={16} aria-hidden="true" />
+                <ChevronDownIcon size={16} aria-hidden="true" />
               )}
             </button>
 
@@ -574,14 +574,14 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
                       aria-label={`Select ${t.name} theme`}
                     >
                       {selectedTheme === t.id ? (
-                        <FiCheck
+                        <CheckIcon
                           size={13}
                           style={{
                             color: t.id === 'none' ? 'var(--ink-secondary)' : t.textColor,
                           }}
                         />
                       ) : (
-                        t.id === 'none' && <FiX size={11} aria-hidden="true" />
+                        t.id === 'none' && <CloseIcon size={11} aria-hidden="true" />
                       )}
                     </button>
                   ))}
@@ -677,12 +677,12 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
               <div className="composer-dropzone__inner">
                 {isDragging ? (
                   <>
-                    <FiUploadCloud size={26} aria-hidden="true" />
+                    <UploadCloudIcon size={26} aria-hidden="true" />
                     <span className="composer-dropzone__text">Drop images here</span>
                   </>
                 ) : (
                   <>
-                    <FiImage size={22} aria-hidden="true" />
+                    <ImageIcon size={22} aria-hidden="true" />
                     <span className="composer-dropzone__text">
                       {images.length >= 4
                         ? 'Maximum 4 images reached'
@@ -710,7 +710,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
                       className="composer-preview-remove"
                       aria-label={`Remove photo ${index + 1}`}
                     >
-                      <FiX size={13} />
+                      <CloseIcon size={13} />
                     </button>
                   </div>
                 ))}
@@ -733,7 +733,7 @@ const CreatePostWidget: React.FC<CreatePostWidgetProps> = ({ onPostCreated }) =>
               className="btn btn--gold shell-btn-sm"
               disabled={loading || !title.trim() || !description.trim()}
             >
-              <FiSend size={14} aria-hidden="true" />
+              <SendIcon size={14} aria-hidden="true" />
               <span>
                 {loading
                   ? 'Publishing…'

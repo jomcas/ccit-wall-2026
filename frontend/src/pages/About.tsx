@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiMapPin, FiBookOpen, FiShield } from 'react-icons/fi';
+import { MapPinIcon, BookOpenIcon, ShieldIcon } from '../components/icons';
 
 const NU_SHIELD_URL = 'https://upload.wikimedia.org/wikipedia/commons/9/90/NU_shield.svg';
 
@@ -48,7 +48,7 @@ const About: React.FC = () => {
         <div className="about-contact-grid">
           <div className="about-contact-col">
             <h2 className="about-contact-heading">
-              <FiMapPin size={17} aria-hidden="true" />
+              <MapPinIcon size={17} aria-hidden="true" />
               National University Manila
             </h2>
             <dl className="about-contact-list">
@@ -85,7 +85,7 @@ const About: React.FC = () => {
 
           <div className="about-contact-col">
             <h2 className="about-contact-heading">
-              <FiBookOpen size={17} aria-hidden="true" />
+              <BookOpenIcon size={17} aria-hidden="true" />
               CCIT Department Office
             </h2>
             <dl className="about-contact-list">
@@ -117,7 +117,7 @@ const About: React.FC = () => {
 
         <div className="about-guidelines">
           <h3 className="about-guidelines-heading">
-            <FiShield size={16} aria-hidden="true" />
+            <ShieldIcon size={16} aria-hidden="true" />
             Campus Posting Guidelines
           </h3>
           <ul className="about-guidelines-list">

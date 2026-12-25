@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { FiArrowLeft } from 'react-icons/fi';
+import { ArrowLeftIcon } from '../components/icons';
 import ThemeToggle from '../components/ThemeToggle';
 import '../styles/index.css';
 
@@ -31,7 +31,7 @@ const ResetPassword: React.FC = () => {
             className="button button-secondary"
             style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
           >
-            <FiArrowLeft size={16} /> Back to Login
+            <ArrowLeftIcon size={16} /> Back to Login
           </Link>
         </div>
       </div>

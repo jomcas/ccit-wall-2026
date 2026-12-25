@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { FiAlertCircle, FiCheck, FiInbox } from 'react-icons/fi';
+import { AlertCircleIcon, CheckIcon, InboxIcon } from '../components/icons';
 import { notificationService } from '../services/api';
 import NotificationItem from '../components/NotificationItem';
 import { NotificationSkeleton } from '../components/SkeletonLoader';
@@ -214,7 +214,7 @@ const Notifications: React.FC = () => {
                 onClick={handleMarkAllAsRead}
                 disabled={markingAll}
               >
-                <FiCheck size={14} aria-hidden="true" />
+                <CheckIcon size={14} aria-hidden="true" />
                 {markingAll ? 'Marking...' : 'Mark all as read'}
               </button>
             )}
@@ -223,7 +223,7 @@ const Notifications: React.FC = () => {
 
         {error && (
           <div className="notif-sheet__error" role="alert">
-            <FiAlertCircle size={18} aria-hidden="true" />
+            <AlertCircleIcon size={18} aria-hidden="true" />
             <span>{error}</span>
             <button
               type="button"
@@ -244,7 +244,7 @@ const Notifications: React.FC = () => {
             </div>
           ) : groupedNotifications.length === 0 ? (
             <div className="page-empty-state">
-              <FiInbox size={40} aria-hidden="true" />
+              <InboxIcon size={40} aria-hidden="true" />
               <p className="page-empty-state__title">
                 {filter === 'unread' ? 'You are all caught up' : 'No notifications yet'}
               </p>

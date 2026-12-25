@@ -1,15 +1,15 @@
 import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  FiSend,
-  FiImage,
-  FiX,
-  FiUploadCloud,
-  FiCheck,
-  FiBookmark,
-  FiEdit3,
-  FiArrowLeft,
-} from 'react-icons/fi';
+  SendIcon,
+  ImageIcon,
+  CloseIcon,
+  UploadCloudIcon,
+  CheckIcon,
+  BookmarkIcon,
+  ComposeIcon,
+  ArrowLeftIcon,
+} from '../components/icons';
 import { postService } from '../services/api';
 import { useSession } from '../contexts/SessionContext';
 import {
@@ -206,7 +206,7 @@ const CreatePost: React.FC = () => {
     <section className="create-post-page" aria-label="Create campus post">
       <div>
         <Link to="/feed" className="btn btn--ghost shell-btn-sm">
-          <FiArrowLeft size={14} aria-hidden="true" />
+          <ArrowLeftIcon size={14} aria-hidden="true" />
           <span>Back to Feed</span>
         </Link>
       </div>
@@ -281,7 +281,7 @@ const CreatePost: React.FC = () => {
                   aria-pressed={!isAnnouncement}
                   onClick={() => setIsAnnouncement(false)}
                 >
-                  <FiEdit3 size={14} aria-hidden="true" />
+                  <ComposeIcon size={14} aria-hidden="true" />
                   <span>Standard Post</span>
                 </button>
                 <button
@@ -295,7 +295,7 @@ const CreatePost: React.FC = () => {
                     setIsAnonymous(false);
                   }}
                 >
-                  <FiBookmark size={14} aria-hidden="true" />
+                  <BookmarkIcon size={14} aria-hidden="true" />
                   <span>Pinned Announcement</span>
                 </button>
               </div>
@@ -400,12 +400,12 @@ const CreatePost: React.FC = () => {
                   aria-label={`Select ${t.name} theme`}
                 >
                   {selectedTheme === t.id ? (
-                    <FiCheck
+                    <CheckIcon
                       size={14}
                       style={{ color: t.id === 'none' ? 'var(--ink-secondary)' : t.textColor }}
                     />
                   ) : (
-                    t.id === 'none' && <FiX size={12} aria-hidden="true" />
+                    t.id === 'none' && <CloseIcon size={12} aria-hidden="true" />
                   )}
                 </button>
               ))}
@@ -453,12 +453,12 @@ const CreatePost: React.FC = () => {
               <div className="composer-dropzone__inner">
                 {isDragging ? (
                   <>
-                    <FiUploadCloud size={28} aria-hidden="true" />
+                    <UploadCloudIcon size={28} aria-hidden="true" />
                     <span className="composer-dropzone__text">Drop images here</span>
                   </>
                 ) : (
                   <>
-                    <FiImage size={24} aria-hidden="true" />
+                    <ImageIcon size={24} aria-hidden="true" />
                     <span className="composer-dropzone__text">
                       {images.length >= 4
                         ? 'Maximum 4 images reached'
@@ -486,7 +486,7 @@ const CreatePost: React.FC = () => {
                       className="composer-preview-remove"
                       aria-label={`Remove photo ${index + 1}`}
                     >
-                      <FiX size={13} />
+                      <CloseIcon size={13} />
                     </button>
                   </div>
                 ))}
@@ -504,7 +504,7 @@ const CreatePost: React.FC = () => {
               className="btn btn--gold shell-btn-sm"
               disabled={loading || !title.trim() || !description.trim()}
             >
-              <FiSend size={14} aria-hidden="true" />
+              <SendIcon size={14} aria-hidden="true" />
               <span>
                 {loading
                   ? 'Publishing…'

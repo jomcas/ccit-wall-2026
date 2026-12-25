@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FiBookmark,
-  FiEyeOff,
-  FiPaperclip,
-  FiMessageSquare,
-  FiBell,
-  FiShield,
-  FiPlay,
-} from 'react-icons/fi';
-import { FaHeart } from 'react-icons/fa';
+  BookmarkIcon,
+  EyeOffIcon,
+  PaperclipIcon,
+  MessageSquareIcon,
+  BellIcon,
+  ShieldIcon,
+  PlayIcon,
+  HeartIcon,
+} from '../components/icons';
 import ThemeToggle from '../components/ThemeToggle';
 import landingStudentWave from '../assets/avatars/landing-student-wave.webp';
 import landingStudentNotebook from '../assets/avatars/landing-student-notebook.webp';
@@ -21,37 +21,37 @@ const NU_SHIELD_URL = 'https://upload.wikimedia.org/wikipedia/commons/9/90/NU_sh
 
 const FEATURES = [
   {
-    icon: FiBookmark,
+    icon: BookmarkIcon,
     title: 'Faculty Announcements',
     description:
       'Pinned notices with Teacher badges keep exam schedules, room updates, and deadlines at the top of the feed.',
   },
   {
-    icon: FiEyeOff,
+    icon: EyeOffIcon,
     title: 'Public or Anonymous Posts',
     description:
       'Students can post under their name or switch to Anonymous for candid questions and campus feedback.',
   },
   {
-    icon: FiPaperclip,
+    icon: PaperclipIcon,
     title: 'Images & File Handouts',
     description:
       'Attach up to 4 project screenshots or downloadable course PDFs right inside any campus post.',
   },
   {
-    icon: FiMessageSquare,
+    icon: MessageSquareIcon,
     title: 'Reactions & Discussions',
     description:
       'Like, react, comment, and share links to posts across College Activities, General, and Extracurricular spaces.',
   },
   {
-    icon: FiBell,
+    icon: BellIcon,
     title: 'Grouped Notifications',
     description:
       "See today's and this week's post activity with one-click deep links straight into the conversation.",
   },
   {
-    icon: FiShield,
+    icon: ShieldIcon,
     title: 'Admin Activity View',
     description:
       'Department admins monitor student and teacher posts from one filterable campus activity table.',
@@ -248,7 +248,7 @@ const LandingPage: React.FC = () => {
                 </div>
 
                 <a href="#launch-video" className="landing-hero__video-link">
-                  <FiPlay size={14} aria-hidden="true" />
+                  <PlayIcon size={14} aria-hidden="true" />
                   <span>Watch the 64-second launch video</span>
                 </a>
               </div>
@@ -324,13 +324,13 @@ const LandingPage: React.FC = () => {
                   </p>
                   <div className="hero-preview__post-meta">
                     <span>
-                      <FaHeart size={12} aria-hidden="true" /> 28 Likes
+                      <HeartIcon size={12} aria-hidden="true" /> 28 Likes
                     </span>
                     <span>
-                      <FiMessageSquare size={12} aria-hidden="true" /> 6 Comments
+                      <MessageSquareIcon size={12} aria-hidden="true" /> 6 Comments
                     </span>
                     <span>
-                      <FiPaperclip size={12} aria-hidden="true" /> Mechanics.pdf
+                      <PaperclipIcon size={12} aria-hidden="true" /> Mechanics.pdf
                     </span>
                   </div>
                 </div>
@@ -423,7 +423,7 @@ const LandingPage: React.FC = () => {
                     aria-label="Play the 64-second CCIT Wall launch video"
                   >
                     <span className="landing-video__play-btn" aria-hidden="true">
-                      <FiPlay size={20} />
+                      <PlayIcon size={20} />
                     </span>
                     <span className="landing-video__play-label">Play launch video (1:04)</span>
                   </button>
@@ -526,13 +526,13 @@ const LandingPage: React.FC = () => {
 
                   <div className="landing-sample-post__footer">
                     <span>
-                      <FaHeart size={13} aria-hidden="true" /> 18 Likes
+                      <HeartIcon size={13} aria-hidden="true" /> 18 Likes
                     </span>
                     <span>
-                      <FiMessageSquare size={13} aria-hidden="true" /> 6 Comments
+                      <MessageSquareIcon size={13} aria-hidden="true" /> 6 Comments
                     </span>
                     <span>
-                      <FiPaperclip size={13} aria-hidden="true" /> 1 PDF attached
+                      <PaperclipIcon size={13} aria-hidden="true" /> 1 PDF attached
                     </span>
                   </div>
                 </article>

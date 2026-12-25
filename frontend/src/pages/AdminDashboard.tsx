@@ -1,18 +1,18 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
-  FiUsers,
-  FiFileText,
-  FiBookOpen,
-  FiAward,
-  FiSearch,
-  FiX,
-  FiHeart,
-  FiMessageCircle,
-  FiAlertCircle,
-  FiInbox,
-  FiRefreshCw,
-} from 'react-icons/fi';
+  UsersIcon,
+  FileTextIcon,
+  BookOpenIcon,
+  AwardIcon,
+  SearchIcon,
+  CloseIcon,
+  HeartIcon,
+  CommentIcon,
+  AlertCircleIcon,
+  InboxIcon,
+  RefreshIcon,
+} from '../components/icons';
 import { adminService } from '../services/api';
 import { formatTimeAgo } from '../components/NotificationItem';
 import { useSession } from '../contexts/SessionContext';
@@ -161,7 +161,7 @@ const AdminDashboard: React.FC = () => {
       {/* Error State */}
       {error && (
         <div className="paper page-empty-state admin-error-state" role="alert">
-          <FiAlertCircle size={36} aria-hidden="true" />
+          <AlertCircleIcon size={36} aria-hidden="true" />
           <p className="page-empty-state__title">Could not load activity data</p>
           <p className="page-empty-state__sub">{error}</p>
           <button
@@ -169,7 +169,7 @@ const AdminDashboard: React.FC = () => {
             className="btn btn--primary btn--sm"
             onClick={loadDashboard}
           >
-            <FiRefreshCw size={14} aria-hidden="true" />
+            <RefreshIcon size={14} aria-hidden="true" />
             Try Again
           </button>
         </div>
@@ -193,7 +193,7 @@ const AdminDashboard: React.FC = () => {
               <div className="paper kpi-card">
                 <div className="kpi-card__top">
                   <span className="kpi-card__label">Active Members</span>
-                  <FiUsers size={16} className="kpi-card__icon" aria-hidden="true" />
+                  <UsersIcon size={16} className="kpi-card__icon" aria-hidden="true" />
                 </div>
                 <span className="kpi-card__num">{dashboard?.totalUsers ?? 0}</span>
               </div>
@@ -201,7 +201,7 @@ const AdminDashboard: React.FC = () => {
               <div className="paper kpi-card">
                 <div className="kpi-card__top">
                   <span className="kpi-card__label">Total Posts</span>
-                  <FiFileText size={16} className="kpi-card__icon" aria-hidden="true" />
+                  <FileTextIcon size={16} className="kpi-card__icon" aria-hidden="true" />
                 </div>
                 <span className="kpi-card__num">{dashboard?.totalPosts ?? 0}</span>
               </div>
@@ -209,7 +209,7 @@ const AdminDashboard: React.FC = () => {
               <div className="paper kpi-card">
                 <div className="kpi-card__top">
                   <span className="kpi-card__label">Students</span>
-                  <FiBookOpen size={16} className="kpi-card__icon" aria-hidden="true" />
+                  <BookOpenIcon size={16} className="kpi-card__icon" aria-hidden="true" />
                 </div>
                 <span className="kpi-card__num">{dashboard?.studentCount ?? 0}</span>
               </div>
@@ -217,7 +217,7 @@ const AdminDashboard: React.FC = () => {
               <div className="paper kpi-card">
                 <div className="kpi-card__top">
                   <span className="kpi-card__label">Teachers</span>
-                  <FiAward size={16} className="kpi-card__icon" aria-hidden="true" />
+                  <AwardIcon size={16} className="kpi-card__icon" aria-hidden="true" />
                 </div>
                 <span className="kpi-card__num">{dashboard?.teacherCount ?? 0}</span>
               </div>
@@ -231,7 +231,7 @@ const AdminDashboard: React.FC = () => {
         <div className="paper admin-activity-card">
           <div className="admin-toolbar">
             <div className="admin-search-wrap">
-              <FiSearch size={16} className="admin-search-icon" aria-hidden="true" />
+              <SearchIcon size={16} className="admin-search-icon" aria-hidden="true" />
               <input
                 type="search"
                 value={searchQuery}
@@ -247,7 +247,7 @@ const AdminDashboard: React.FC = () => {
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search filter"
                 >
-                  <FiX size={14} aria-hidden="true" />
+                  <CloseIcon size={14} aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -273,7 +273,7 @@ const AdminDashboard: React.FC = () => {
             </div>
           ) : filteredPosts.length === 0 ? (
             <div className="page-empty-state">
-              <FiInbox size={36} aria-hidden="true" />
+              <InboxIcon size={36} aria-hidden="true" />
               <p className="page-empty-state__title">No matching activity</p>
               <p className="page-empty-state__sub">
                 {hasActiveFilters
@@ -372,14 +372,14 @@ const AdminDashboard: React.FC = () => {
                               className="admin-engagement__stat"
                               title={`${likesCount} likes`}
                             >
-                              <FiHeart size={13} aria-hidden="true" />
+                              <HeartIcon size={13} aria-hidden="true" />
                               {likesCount}
                             </span>
                             <span
                               className="admin-engagement__stat"
                               title={`${commentsCount} comments`}
                             >
-                              <FiMessageCircle size={13} aria-hidden="true" />
+                              <CommentIcon size={13} aria-hidden="true" />
                               {commentsCount}
                             </span>
                           </span>

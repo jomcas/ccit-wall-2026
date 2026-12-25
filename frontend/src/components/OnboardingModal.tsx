@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FiX } from 'react-icons/fi';
+import { CloseIcon } from './icons';
 import { authService } from '../services/api';
 import { useSession } from '../contexts/SessionContext';
 import guideStudentBrowse from '../assets/avatars/guide-student-browse.webp';
@@ -511,7 +511,7 @@ const OnboardingModal: React.FC<OnboardingModalProps> = ({ autoOpenOnFirstSignIn
             onClick={() => closeModal('close')}
             aria-label="Close welcome tour"
           >
-            <FiX size={18} aria-hidden="true" />
+            <CloseIcon size={18} aria-hidden="true" />
           </button>
         </div>
       </div>

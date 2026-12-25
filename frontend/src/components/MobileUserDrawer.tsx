@@ -4,7 +4,7 @@ import { userService } from '../services/api';
 import { User as UserType } from '../types';
 import { useSession } from '../contexts/SessionContext';
 import UserRow from './UserRow';
-import { FiUsers, FiSearch, FiX } from 'react-icons/fi';
+import { UsersIcon, SearchIcon, CloseIcon } from './icons';
 
 const MobileUserDrawer: React.FC = () => {
   const [users, setUsers] = useState<UserType[]>([]);
@@ -113,7 +113,7 @@ const MobileUserDrawer: React.FC = () => {
         aria-label="Community members"
         title="Community"
       >
-        <FiUsers size={20} />
+        <UsersIcon size={20} />
       </button>
 
       {/* Backdrop + Bottom Drawer - rendered via portal */}
@@ -132,7 +132,7 @@ const MobileUserDrawer: React.FC = () => {
           >
             <div className="users-drawer-header">
               <h3>
-                <FiUsers size={18} />
+                <UsersIcon size={18} />
                 <span>Community</span>
               </h3>
               <span className="users-drawer-count">{users.length} members</span>
@@ -140,7 +140,7 @@ const MobileUserDrawer: React.FC = () => {
 
             {/* Search */}
             <div className="users-drawer-search">
-              <FiSearch size={16} className="users-drawer-search-icon" />
+              <SearchIcon size={16} className="users-drawer-search-icon" />
               <input
                 type="text"
                 placeholder="Search users..."
@@ -155,7 +155,7 @@ const MobileUserDrawer: React.FC = () => {
                   onClick={() => setSearch('')}
                   aria-label="Clear search"
                 >
-                  <FiX size={14} />
+                  <CloseIcon size={14} />
                 </button>
               )}
             </div>
@@ -166,7 +166,7 @@ const MobileUserDrawer: React.FC = () => {
                 <div className="users-drawer-loading">Loading...</div>
               ) : filteredUsers.length === 0 ? (
                 <div className="users-drawer-empty">
-                  <FiUsers size={24} />
+                  <UsersIcon size={24} />
                   <p>{search ? 'No users found' : 'No users available'}</p>
                 </div>
               ) : (

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sendPasswordResetEmail } from 'firebase/auth';
-import { FiAlertCircle, FiCheckCircle, FiMail, FiArrowLeft } from 'react-icons/fi';
+import { AlertCircleIcon, CheckCircleIcon, MailIcon, ArrowLeftIcon } from '../components/icons';
 import { auth } from '../config/firebase';
 import { useSession } from '../contexts/SessionContext';
 import AuthLayout from '../components/AuthLayout';
@@ -57,7 +57,7 @@ const ForgotPassword: React.FC = () => {
       <AuthLayout title="Check Your Email" subtitle="Password reset link sent">
         <div className="auth-form__success-card" role="status" aria-live="polite">
           <div className="auth-form__success-icon" aria-hidden="true">
-            <FiCheckCircle size={32} />
+            <CheckCircleIcon size={32} />
           </div>
           <p className="auth-form__success-text">
             If an account exists with <strong>{trimmedEmail}</strong>, you will receive a password
@@ -67,7 +67,7 @@ const ForgotPassword: React.FC = () => {
             The link will expire in 1 hour. Check your spam folder if you don&apos;t see it.
           </p>
           <Link to="/login" className="auth-form__submit auth-form__submit--link">
-            <FiArrowLeft size={16} aria-hidden="true" /> Back to Sign in
+            <ArrowLeftIcon size={16} aria-hidden="true" /> Back to Sign in
           </Link>
         </div>
       </AuthLayout>
@@ -83,7 +83,7 @@ const ForgotPassword: React.FC = () => {
         >
           <div className="auth-error-alert__header">
             <div className="auth-error-alert__icon" aria-hidden="true">
-              <FiAlertCircle size={20} />
+              <AlertCircleIcon size={20} />
             </div>
             <div className="auth-error-alert__content">
               <p className="auth-error-alert__message">{error}</p>
@@ -96,7 +96,7 @@ const ForgotPassword: React.FC = () => {
         <div className="form-group">
           <label htmlFor="forgot-email">Email</label>
           <div className="input-with-icon">
-            <FiMail className="input-icon" size={18} aria-hidden="true" />
+            <MailIcon className="input-icon" size={18} aria-hidden="true" />
             <input
               id="forgot-email"
               name="email"
@@ -118,7 +118,7 @@ const ForgotPassword: React.FC = () => {
           className="auth-form__submit"
           disabled={loading || !isEmailValid}
         >
-          <FiMail size={16} aria-hidden="true" /> {loading ? 'Sending...' : 'Send Reset Link'}
+          <MailIcon size={16} aria-hidden="true" /> {loading ? 'Sending...' : 'Send Reset Link'}
         </button>
       </form>
 

@@ -1,20 +1,19 @@
 import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  FiHeart,
-  FiMessageCircle,
-  FiShare2,
-  FiEdit2,
-  FiTrash2,
-  FiCheck,
-  FiSend,
-  FiX,
-  FiImage,
-  FiUploadCloud,
-  FiBookmark,
-  FiDownload,
-} from 'react-icons/fi';
-import { FaHeart } from 'react-icons/fa';
+  HeartIcon,
+  CommentIcon,
+  ShareIcon,
+  EditIcon,
+  TrashIcon,
+  CheckIcon,
+  SendIcon,
+  CloseIcon,
+  ImageIcon,
+  UploadCloudIcon,
+  BookmarkIcon,
+  DownloadIcon,
+} from './icons';
 import { postService, commentService } from '../services/api';
 import type { Post as PostType, Comment as CommentType } from '../types';
 import ConfirmDialog from './ConfirmDialog';
@@ -756,12 +755,12 @@ const PostComponent: React.FC<PostProps> = ({
               <div className="composer-dropzone__inner">
                 {isDragging ? (
                   <>
-                    <FiUploadCloud size={26} aria-hidden="true" />
+                    <UploadCloudIcon size={26} aria-hidden="true" />
                     <span className="composer-dropzone__text">Drop images here</span>
                   </>
                 ) : (
                   <>
-                    <FiImage size={22} aria-hidden="true" />
+                    <ImageIcon size={22} aria-hidden="true" />
                     <span className="composer-dropzone__text">
                       {getTotalEditImageCount() >= 4
                         ? 'Maximum 4 images reached'
@@ -799,7 +798,7 @@ const PostComponent: React.FC<PostProps> = ({
                         className="composer-preview-remove"
                         aria-label="Remove existing attachment"
                       >
-                        <FiX size={13} />
+                        <CloseIcon size={13} />
                       </button>
                     </div>
                   );
@@ -813,7 +812,7 @@ const PostComponent: React.FC<PostProps> = ({
                       className="composer-preview-remove"
                       aria-label="Remove new image"
                     >
-                      <FiX size={13} />
+                      <CloseIcon size={13} />
                     </button>
                     <span className="composer-preview-new">New</span>
                   </div>
@@ -839,7 +838,7 @@ const PostComponent: React.FC<PostProps> = ({
                   aria-label={`Select ${t.name} theme`}
                 >
                   {editTheme === t.id && (
-                    <FiCheck
+                    <CheckIcon
                       size={13}
                       style={{ color: t.id === 'none' ? 'var(--ink-secondary)' : t.textColor }}
                     />
@@ -871,7 +870,7 @@ const PostComponent: React.FC<PostProps> = ({
               disabled={isSaving}
               className="btn btn--gold shell-btn-sm"
             >
-              <FiCheck size={14} aria-hidden="true" />
+              <CheckIcon size={14} aria-hidden="true" />
               <span>{isSaving ? 'Saving…' : 'Save changes'}</span>
             </button>
           </div>
@@ -882,7 +881,7 @@ const PostComponent: React.FC<PostProps> = ({
           {post.isAnnouncement && (
             <div className="post-pinned-banner">
               <span className="post-pinned-banner__label">
-                <FiBookmark size={13} aria-hidden="true" />
+                <BookmarkIcon size={13} aria-hidden="true" />
                 <span>Pinned Faculty Announcement</span>
               </span>
               <span className="post-pinned-banner__cat">{categoryLabel}</span>
@@ -955,7 +954,7 @@ const PostComponent: React.FC<PostProps> = ({
                       title="Edit post"
                       aria-label="Edit post"
                     >
-                      <FiEdit2 size={15} />
+                      <EditIcon size={15} />
                     </button>
                   )}
                   {canDeletePost && (
@@ -966,7 +965,7 @@ const PostComponent: React.FC<PostProps> = ({
                       title="Delete post"
                       aria-label="Delete post"
                     >
-                      <FiTrash2 size={15} />
+                      <TrashIcon size={15} />
                     </button>
                   )}
                 </div>
@@ -1049,7 +1048,7 @@ const PostComponent: React.FC<PostProps> = ({
                       <span className="post-attachment-file__type">{ext} Attachment</span>
                     </span>
                     <span className="post-attachment-file__dl">
-                      <FiDownload size={13} aria-hidden="true" />
+                      <DownloadIcon size={13} aria-hidden="true" />
                       <span>Download</span>
                     </span>
                   </a>
@@ -1099,11 +1098,7 @@ const PostComponent: React.FC<PostProps> = ({
               className={`post-action-btn ${liked ? 'liked' : ''}`}
               aria-pressed={liked}
             >
-              {liked ? (
-                <FaHeart size={15} aria-hidden="true" />
-              ) : (
-                <FiHeart size={15} aria-hidden="true" />
-              )}
+              <HeartIcon size={15} filled={liked} aria-hidden="true" />
               <span>
                 {likes} {likes === 1 ? 'Like' : 'Likes'}
               </span>
@@ -1116,7 +1111,7 @@ const PostComponent: React.FC<PostProps> = ({
               aria-expanded={showComments}
               aria-controls={postId ? `comments-${postId}` : undefined}
             >
-              <FiMessageCircle size={15} aria-hidden="true" />
+              <CommentIcon size={15} aria-hidden="true" />
               <span>Comments ({comments.length})</span>
             </button>
 
@@ -1130,12 +1125,12 @@ const PostComponent: React.FC<PostProps> = ({
             >
               {copiedShare ? (
                 <>
-                  <FiCheck size={15} aria-hidden="true" />
+                  <CheckIcon size={15} aria-hidden="true" />
                   <span>Copied!</span>
                 </>
               ) : (
                 <>
-                  <FiShare2 size={15} aria-hidden="true" />
+                  <ShareIcon size={15} aria-hidden="true" />
                   <span>Share</span>
                 </>
               )}
@@ -1175,7 +1170,7 @@ const PostComponent: React.FC<PostProps> = ({
                   className="btn btn--navy shell-btn-sm"
                   disabled={!newComment.trim()}
                 >
-                  <FiSend size={13} aria-hidden="true" />
+                  <SendIcon size={13} aria-hidden="true" />
                   <span>Reply</span>
                 </button>
               </form>
@@ -1255,7 +1250,7 @@ const PostComponent: React.FC<PostProps> = ({
                                       title="Edit comment"
                                       aria-label="Edit comment"
                                     >
-                                      <FiEdit2 size={12} />
+                                      <EditIcon size={12} />
                                     </button>
                                     <button
                                       type="button"
@@ -1264,7 +1259,7 @@ const PostComponent: React.FC<PostProps> = ({
                                       title="Delete comment"
                                       aria-label="Delete comment"
                                     >
-                                      <FiTrash2 size={12} />
+                                      <TrashIcon size={12} />
                                     </button>
                                   </>
                                 )}
@@ -1275,7 +1270,7 @@ const PostComponent: React.FC<PostProps> = ({
                                   title={isLiked ? 'Unlike comment' : 'Like comment'}
                                   aria-pressed={isLiked}
                                 >
-                                  {isLiked ? <FaHeart size={12} /> : <FiHeart size={12} />}
+                                  <HeartIcon size={12} filled={isLiked} />
                                   {likeCount > 0 && <span>{likeCount}</span>}
                                 </button>
                               </div>
@@ -1298,7 +1293,7 @@ const PostComponent: React.FC<PostProps> = ({
                                     onClick={() => commentId && handleSaveCommentEdit(commentId)}
                                     className="btn btn--gold shell-btn-sm"
                                   >
-                                    <FiCheck size={12} aria-hidden="true" />
+                                    <CheckIcon size={12} aria-hidden="true" />
                                     <span>Save</span>
                                   </button>
                                   <button

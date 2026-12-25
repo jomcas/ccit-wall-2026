@@ -1,16 +1,16 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import {
-  FiAlertCircle,
-  FiArrowLeft,
-  FiInbox,
-  FiMail,
-  FiPhone,
-  FiUser,
-  FiFileText,
-  FiBookOpen,
-  FiCalendar,
-} from 'react-icons/fi';
+  AlertCircleIcon,
+  ArrowLeftIcon,
+  InboxIcon,
+  MailIcon,
+  PhoneIcon,
+  UserIcon,
+  FileTextIcon,
+  BookOpenIcon,
+  CalendarIcon,
+} from '../components/icons';
 import { userService, postService } from '../services/api';
 import PostComponent from '../components/Post';
 import { ProfileCardSkeleton, PostSkeleton } from '../components/SkeletonLoader';
@@ -202,7 +202,7 @@ const UserProfile: React.FC = () => {
     return (
       <section className="profile-page" aria-label="Member not found">
         <div className="paper page-empty-state">
-          <FiAlertCircle size={40} aria-hidden="true" />
+          <AlertCircleIcon size={40} aria-hidden="true" />
           <p className="page-empty-state__title">{error || 'User not found'}</p>
           <p className="page-empty-state__sub">
             The member profile you requested may no longer be available.
@@ -212,7 +212,7 @@ const UserProfile: React.FC = () => {
             className="btn btn--primary btn--sm"
             onClick={() => navigate('/feed')}
           >
-            <FiArrowLeft size={14} aria-hidden="true" />
+            <ArrowLeftIcon size={14} aria-hidden="true" />
             Back to Feed
           </button>
         </div>
@@ -253,7 +253,7 @@ const UserProfile: React.FC = () => {
                 className="btn btn--ghost btn--sm"
                 onClick={() => navigate('/feed')}
               >
-                <FiArrowLeft size={14} aria-hidden="true" />
+                <ArrowLeftIcon size={14} aria-hidden="true" />
                 Back to Feed
               </button>
             </div>
@@ -285,12 +285,12 @@ const UserProfile: React.FC = () => {
               {totalLikes === 1 ? 'Like received' : 'Likes received'}
             </span>
             <span className="profile-meta-item">
-              <FiMail size={14} aria-hidden="true" />
+              <MailIcon size={14} aria-hidden="true" />
               <span>{user.email}</span>
             </span>
             {user.contactInformation && (
               <span className="profile-meta-item">
-                <FiPhone size={14} aria-hidden="true" />
+                <PhoneIcon size={14} aria-hidden="true" />
                 <span>{user.contactInformation}</span>
               </span>
             )}
@@ -344,7 +344,7 @@ const UserProfile: React.FC = () => {
             </>
           ) : posts.length === 0 ? (
             <div className="paper page-empty-state">
-              <FiInbox size={40} aria-hidden="true" />
+              <InboxIcon size={40} aria-hidden="true" />
               <p className="page-empty-state__title">No public posts yet</p>
               <p className="page-empty-state__sub">
                 {user.name} has not shared any public posts on CCIT Wall yet.
@@ -372,7 +372,7 @@ const UserProfile: React.FC = () => {
           <dl className="profile-about-grid">
             <div className="profile-about-row">
               <dt className="profile-about-label">
-                <FiUser size={15} aria-hidden="true" />
+                <UserIcon size={15} aria-hidden="true" />
                 Role
               </dt>
               <dd className="profile-about-value">
@@ -382,7 +382,7 @@ const UserProfile: React.FC = () => {
 
             <div className="profile-about-row">
               <dt className="profile-about-label">
-                <FiMail size={15} aria-hidden="true" />
+                <MailIcon size={15} aria-hidden="true" />
                 Email
               </dt>
               <dd className="profile-about-value">
@@ -395,7 +395,7 @@ const UserProfile: React.FC = () => {
             {user.contactInformation && (
               <div className="profile-about-row">
                 <dt className="profile-about-label">
-                  <FiPhone size={15} aria-hidden="true" />
+                  <PhoneIcon size={15} aria-hidden="true" />
                   Contact
                 </dt>
                 <dd className="profile-about-value">{user.contactInformation}</dd>
@@ -405,7 +405,7 @@ const UserProfile: React.FC = () => {
             {getUserAcademicFullLabel(user) && (
               <div className="profile-about-row">
                 <dt className="profile-about-label">
-                  <FiBookOpen size={15} aria-hidden="true" />
+                  <BookOpenIcon size={15} aria-hidden="true" />
                   {user.role === 'teacher' ? 'Faculty Dept.' : 'Course'}
                 </dt>
                 <dd className="profile-about-value">{getUserAcademicFullLabel(user)}</dd>
@@ -414,7 +414,7 @@ const UserProfile: React.FC = () => {
 
             <div className="profile-about-row">
               <dt className="profile-about-label">
-                <FiBookOpen size={15} aria-hidden="true" />
+                <BookOpenIcon size={15} aria-hidden="true" />
                 College
               </dt>
               <dd className="profile-about-value">
@@ -425,7 +425,7 @@ const UserProfile: React.FC = () => {
             {user.bio && (
               <div className="profile-about-row">
                 <dt className="profile-about-label">
-                  <FiFileText size={15} aria-hidden="true" />
+                  <FileTextIcon size={15} aria-hidden="true" />
                   Bio
                 </dt>
                 <dd className="profile-about-value">{user.bio}</dd>
@@ -435,7 +435,7 @@ const UserProfile: React.FC = () => {
             {memberSince && (
               <div className="profile-about-row">
                 <dt className="profile-about-label">
-                  <FiCalendar size={15} aria-hidden="true" />
+                  <CalendarIcon size={15} aria-hidden="true" />
                   Member Since
                 </dt>
                 <dd className="profile-about-value">{memberSince}</dd>

@@ -5,7 +5,7 @@ import { notificationService } from '../services/api';
 import { Notification } from '../types';
 import NotificationItem from './NotificationItem';
 import { useSession } from '../contexts/SessionContext';
-import { FiBell } from 'react-icons/fi';
+import { BellIcon } from './icons';
 import '../styles/index.css';
 
 const POLLING_INTERVAL = 10000; // 10 seconds
@@ -200,7 +200,7 @@ const NotificationBell: React.FC = () => {
           aria-expanded={isOpen}
           aria-haspopup="true"
         >
-          <FiBell size={20} />
+          <BellIcon size={20} />
           {unreadCount > 0 && (
             <span className="notification-badge" aria-hidden="true">
               {unreadCount > 99 ? '99+' : unreadCount}
@@ -280,7 +280,7 @@ const NotificationBell: React.FC = () => {
             aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
             aria-haspopup="true"
           >
-            <FiBell size={24} />
+            <BellIcon size={24} />
             {unreadCount > 0 && (
               <span className="notification-fab-badge" aria-hidden="true">
                 {unreadCount > 99 ? '99+' : unreadCount}

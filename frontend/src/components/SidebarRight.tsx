@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { FiSearch } from 'react-icons/fi';
+import { SearchIcon } from './icons';
 import { postService, userService } from '../services/api';
 import { useSession } from '../contexts/SessionContext';
 import UserRow from './UserRow';
@@ -149,7 +149,7 @@ const SidebarRight: React.FC = () => {
         </div>
 
         <div className="community-search">
-          <FiSearch size={14} className="community-search__icon" aria-hidden="true" />
+          <SearchIcon size={14} className="community-search__icon" aria-hidden="true" />
           <input
             type="search"
             placeholder="Filter members..."
